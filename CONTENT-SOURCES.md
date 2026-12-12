@@ -20,6 +20,11 @@ Revisión de enlaces: 3 de noviembre de 2026. Las fuentes editoriales conservan 
 | LG V480: nodo podado con Tor, LineageOS y Termux, app Java, API local, arranque, Wi-Fi y control de carga en C | README.md de ../lg-v480-bitcoin-node y https://github.com/EzeVillo/lg-v480-bitcoin-node; código público confirmado mediante la API de GitHub |
 | LG V480: captura del panel nativo | Captura directa por ADB de la LG V480 conectada por el usuario; imagen completa de 1280 × 800, sin modificar, en public/assets/lg-v480-bitcoin-node.png |
 | LG V480: modelo de 2014, 1 GB de RAM, microSD de 32 GB y LineageOS 14.1 | Datos proporcionados por el usuario; capacidad de microSD y versión de LineageOS contrastadas con README.md de ../lg-v480-bitcoin-node. Bitcoin Core se presenta sin fijar versión por indicación del usuario |
+| Villotty: cuadro de texto, sugerencias con el mouse, shells, sistemas, licencia y tecnologías | README.md, README.es.md y package.json de ../villotty; https://villotty.ezevillo.com/es/ y release v0.0.1, consultados el 12 de diciembre de 2026 |
+| Villotty: captura de la app | Escena «box» de scripts/site/capture.mjs de ../villotty con datos de ejemplo, tomada en Docker con una ventana de 720 × 440 para que se lea en la tarjeta; public/assets/villotty.webp |
+| Glitch: estados, sonido, permisos, preguntas, chats, agentes, servidor en Python y app Android en Java | README.md de ../glitch y https://github.com/EzeVillo/glitch, consultados el 12 de diciembre de 2026 |
+| Glitch: captura de la tablet | capturas/6-pregunta-nueva.png de ../glitch, del 7 de diciembre de 2026 y con una pregunta de ejemplo; imagen completa convertida a public/assets/glitch.webp |
+| Orden de los proyectos: Git Review, Villotty e IBIT to BTC primero | Pedido del usuario el 12 de diciembre de 2026 |
 | Posicionamiento como desarrollador de software; experiencia backend y bancaria en «Sobre mí» | Ajuste editorial aprobado por el usuario en esta conversación |
 | Frase principal «Pensar, diseñar y construir software.» y referencia visual de nodos conectados | Frase e imagen proporcionadas por el usuario el 6 de noviembre de 2026; aplicadas a la portada y al OG |
 | Foco actual: aprender, aplicar y enseñar cómo usar IA | Actividad descrita por el usuario y redacción aprobada en esta conversación |

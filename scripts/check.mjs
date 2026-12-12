@@ -28,6 +28,6 @@ assert.equal(JSON.parse(jsonLd)['@type'], 'ProfilePage', 'Metadatos de perfil in
 const headers = await readFile(new URL('../public/_headers', import.meta.url), 'utf8');
 const jsonLdHash = createHash('sha256').update(jsonLd.replaceAll('\r\n', '\n')).digest('base64');
 assert.ok(headers.includes(`'sha256-${jsonLdHash}'`), 'Ejecutar npm run cloudflare:config para actualizar la CSP');
-for (const { url } of projects) assert.ok(html.includes(`href="${url}"`), `Falta el enlace al proyecto: ${url}`);
+for (const { url, link = url } of projects) assert.ok(html.includes(`href="${link}"`), `Falta el enlace al proyecto: ${link}`);
 assert.ok(html.includes('lang="es-AR"'), 'Idioma de la página no definido');
 console.log(`OK: ${assets.size} assets locales, ${ids.length} IDs, anclas, referencias ARIA y metadatos.`);

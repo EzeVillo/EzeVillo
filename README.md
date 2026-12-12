@@ -8,7 +8,7 @@ Requiere Node.js 22 o superior; CI usa Node.js 24.
 npm run dev                 # http://127.0.0.1:4321
 npm run check               # HTML, enlaces, assets, dominio y CSP
 npm run cloudflare:check    # Empaquetar sin publicar
-npm run check:live          # Verificar los cuatro sitios publicados
+npm run check:live          # Verificar los sitios publicados
 ```
 
 `public/` contiene únicamente el portfolio. Cada proyecto tiene su propio

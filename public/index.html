@@ -89,6 +89,26 @@
         </article>
 
         <div class="project-grid">
+          <article class="project project-villotty" id="villotty" aria-labelledby="villotty-title">
+            <figure class="villotty-visual">
+              <figcaption class="villotty-visual-heading">
+                <span class="villotty-visual-label">VILLOTTY</span>
+                <span class="villotty-visual-headline">Tu consola de siempre.<br><span>Un cuadro de texto de verdad.</span></span>
+              </figcaption>
+              <img src="/assets/villotty.webp" width="1440" height="880" alt="Villotty: arriba, una consola con bash; abajo, un cuadro de texto con parte de un comando seleccionada" loading="lazy">
+            </figure>
+            <div class="project-copy">
+              <div class="project-description">
+                <p class="project-label">App de escritorio · Windows, Mac y Linux</p>
+                <h3 id="villotty-title">Villotty</h3>
+                <p class="project-summary">Una consola en la que escribís como en cualquier otro lado: seleccionás con el mouse y escribís encima, Ctrl+Z deshace y Ctrl+V pega.</p>
+                <p class="project-detail">Abre tu <strong>PowerShell, bash o zsh</strong> y le suma un cuadro de texto abajo. Cuando un programa muestra sugerencias, también podés elegirlas con el mouse.</p>
+                <p class="project-detail">Está hecha con <strong>Electron, TypeScript y xterm.js</strong>. Lee lo que cada programa muestra en pantalla, así que no necesita integrarse con ninguno. Es gratis y de código abierto.</p>
+              </div>
+              <div class="project-links"><a class="text-link strong" href="https://villotty.ezevillo.com/es/" target="_blank" rel="noopener noreferrer">Conocé Villotty</a><a class="text-link" href="https://github.com/EzeVillo/villotty" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+            </div>
+          </article>
+
           <article class="project project-ibit" id="ibit-to-btc" aria-labelledby="ibit-title">
             <figure class="ibit-visual">
               <figcaption class="ibit-visual-heading">
@@ -110,6 +130,32 @@
                 <p class="project-detail">Los cálculos usan <strong>precisión decimal</strong>. Cada cotización indica su fuente y fecha, y avisa si quedó desactualizada.</p>
               </div>
               <div class="project-links"><a class="text-link strong" href="https://ibit.ezevillo.com/ar/" target="_blank" rel="noopener noreferrer">Versión argentina</a><a class="text-link strong" href="https://ibit.ezevillo.com/" hreflang="en" target="_blank" rel="noopener noreferrer">Internacional (EN)</a><a class="text-link" href="https://github.com/EzeVillo/ibit-to-btc" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+            </div>
+          </article>
+
+          <article class="project project-glitch" id="glitch" aria-labelledby="glitch-title">
+            <figure class="glitch-visual">
+              <figcaption class="glitch-visual-heading">
+                <span class="glitch-visual-label">GLITCH</span>
+                <span class="glitch-visual-headline">Mis agentes trabajan.<br><span>Glitch me avisa.</span></span>
+              </figcaption>
+              <img src="/assets/glitch.webp" width="1280" height="800" alt="Glitch en la tablet: la mascota con un signo de pregunta y una consulta de Claude Code con tres respuestas para elegir" loading="lazy">
+              <ul class="glitch-agents" role="list" aria-label="Agentes compatibles">
+                <li>Claude Code</li>
+                <li>Codex</li>
+                <li>Cursor</li>
+                <li>Copilot</li>
+              </ul>
+            </figure>
+            <div class="project-copy">
+              <div class="project-description">
+                <p class="project-label">Experimento · Agentes de IA</p>
+                <h3 id="glitch-title">Glitch</h3>
+                <p class="project-summary">Una mascota que vive en una tablet vieja al lado de mi PC y muestra qué están haciendo mis agentes de código.</p>
+                <p class="project-detail">Suena cuando un agente termina o me necesita. Desde la tablet puedo <strong>aprobar permisos, responder preguntas</strong> y traer al frente el chat que corresponde.</p>
+                <p class="project-detail">Los hooks de cada agente avisan a un servidor local en <strong>Python</strong>, y una app Android nativa en <strong>Java</strong> dibuja el estado. Es un proyecto personal, hecho a medida de mi escritorio.</p>
+              </div>
+              <div class="project-links"><a class="text-link strong" href="https://github.com/EzeVillo/glitch#readme" target="_blank" rel="noopener noreferrer">Conocé el proyecto</a></div>
             </div>
           </article>
 
@@ -137,6 +183,27 @@
             </div>
           </article>
 
+          <article class="project project-node" id="lg-v480-bitcoin-node" aria-labelledby="node-title">
+            <figure class="node-visual">
+              <figcaption class="node-visual-heading">
+                <span class="node-visual-label">SOFTWARE EN HARDWARE LIMITADO</span>
+                <span class="node-visual-headline">Una vieja tablet.<br><span>Un nodo propio.</span></span>
+              </figcaption>
+              <img class="node-panel" src="/assets/lg-v480-bitcoin-node.png" width="1280" height="800" alt="Panel Android en la LG V480: nodo Bitcoin activo, sincronización al 100 %, Tor activo e indicadores de pares, memoria, microSD y batería" loading="lazy">
+              <p class="node-panel-caption">Captura del panel nativo en la LG G Pad V480</p>
+            </figure>
+            <div class="project-copy">
+              <div class="project-description">
+                <p class="project-label">Android · Integración de sistemas</p>
+                <h3 id="node-title">De tablet a nodo Bitcoin</h3>
+                <p class="project-summary">Reutilicé una tablet <strong>LG G Pad 8.0 V480 de 2014</strong>, con <strong>1 GB de RAM y una microSD de 32 GB</strong>, para validar Bitcoin con un nodo podado y un panel Android propio.</p>
+                <p class="project-detail">Integré <strong>LineageOS 14.1, Termux, Bitcoin Core y Tor</strong> con arranque automático y recuperación de Wi-Fi. Una API local conecta el nodo con la app.</p>
+                <p class="project-detail">Para reducir el consumo de memoria, reemplacé la WebView por una <strong>interfaz nativa en Java</strong> y optimicé las consultas. Un servicio en C controla la carga de la batería entre el 50 % y el 70 %.</p>
+              </div>
+              <div class="project-links"><a class="text-link strong" href="https://github.com/EzeVillo/lg-v480-bitcoin-node#readme" target="_blank" rel="noopener noreferrer">Conocé el proyecto</a><a class="text-link" href="https://github.com/EzeVillo/lg-v480-bitcoin-node/tree/main/public" target="_blank" rel="noopener noreferrer">Código fuente</a></div>
+            </div>
+          </article>
+
           <article class="project project-bot" id="btc-unspendable-bot" aria-labelledby="bot-title">
             <figure class="bot-visual">
               <figcaption class="bot-visual-heading">
@@ -158,27 +225,6 @@
                 <p class="project-detail">Se ejecuta con <strong>Node.js y GitHub Actions</strong>. Calcula los cambios en <strong>satoshis</strong> y guarda el registro en Git <strong>solo cuando X confirma la publicación</strong>.</p>
               </div>
               <div class="project-links"><a class="text-link strong" href="https://x.com/UnspendableBTC" target="_blank" rel="noopener noreferrer">Explorá el bot</a><a class="text-link" href="https://github.com/EzeVillo/btc-unspendable-bot" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-            </div>
-          </article>
-
-          <article class="project project-node" id="lg-v480-bitcoin-node" aria-labelledby="node-title">
-            <figure class="node-visual">
-              <figcaption class="node-visual-heading">
-                <span class="node-visual-label">SOFTWARE EN HARDWARE LIMITADO</span>
-                <span class="node-visual-headline">Una vieja tablet.<br><span>Un nodo propio.</span></span>
-              </figcaption>
-              <img class="node-panel" src="/assets/lg-v480-bitcoin-node.png" width="1280" height="800" alt="Panel Android en la LG V480: nodo Bitcoin activo, sincronización al 100 %, Tor activo e indicadores de pares, memoria, microSD y batería" loading="lazy">
-              <p class="node-panel-caption">Captura del panel nativo en la LG G Pad V480</p>
-            </figure>
-            <div class="project-copy">
-              <div class="project-description">
-                <p class="project-label">Android · Integración de sistemas</p>
-                <h3 id="node-title">De tablet a nodo Bitcoin</h3>
-                <p class="project-summary">Reutilicé una tablet <strong>LG G Pad 8.0 V480 de 2014</strong>, con <strong>1 GB de RAM y una microSD de 32 GB</strong>, para validar Bitcoin con un nodo podado y un panel Android propio.</p>
-                <p class="project-detail">Integré <strong>LineageOS 14.1, Termux, Bitcoin Core y Tor</strong> con arranque automático y recuperación de Wi-Fi. Una API local conecta el nodo con la app.</p>
-                <p class="project-detail">Para reducir el consumo de memoria, reemplacé la WebView por una <strong>interfaz nativa en Java</strong> y optimicé las consultas. Un servicio en C controla la carga de la batería entre el 50 % y el 70 %.</p>
-              </div>
-              <div class="project-links"><a class="text-link strong" href="https://github.com/EzeVillo/lg-v480-bitcoin-node#readme" target="_blank" rel="noopener noreferrer">Conocé el proyecto</a><a class="text-link" href="https://github.com/EzeVillo/lg-v480-bitcoin-node/tree/main/public" target="_blank" rel="noopener noreferrer">Código fuente</a></div>
             </div>
           </article>
         </div>
