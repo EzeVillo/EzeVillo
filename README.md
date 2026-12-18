@@ -1,30 +1,33 @@
 # Portfolio
 
-Sitio personal de Ezequiel Villordo: [ezevillo.com](https://ezevillo.com).
-HTML y CSS estáticos, fuentes locales y sin dependencias de runtime.
-Requiere Node.js 22 o superior; CI usa Node.js 24.
+**English** · [Español](README.es.md)
+
+Personal site of Ezequiel Villordo: [ezevillo.com](https://ezevillo.com).
+Static HTML and CSS, self-hosted fonts and no runtime dependencies.
+Requires Node.js 22 or later; CI uses Node.js 24.
 
 ```sh
 npm run dev                 # http://127.0.0.1:4321
-npm run check               # HTML, enlaces, assets, dominio y CSP
-npm run cloudflare:check    # Empaquetar sin publicar
-npm run check:live          # Verificar los sitios publicados
+npm run check               # HTML, links, assets, domain and CSP
+npm run cloudflare:check    # Package without publishing
+npm run check:live          # Check the published sites
 ```
 
-`public/` contiene únicamente el portfolio. Cada proyecto tiene su propio
-subdominio, repositorio y Worker de Cloudflare. Las antiguas URLs públicas
-redirigen a su equivalente mediante `public/_redirects`. Los enlaces de los
-proyectos se verifican contra `config/sites.mjs`.
+`public/` contains only the portfolio. Each project has its own subdomain,
+repository and Cloudflare Worker. The old public URLs redirect to their
+equivalent through `public/_redirects`. Project links are checked against
+`config/sites.mjs`.
 
-La portada social está en `public/assets/og-portfolio.png` (1200 × 630), con fuente
-editable en `design/og.html`. Capturar ese HTML a 1200 × 630 después de cargar las
-fuentes para regenerarla. La frase y el dominio quedan dentro de los 630 × 630
-centrales para admitir miniaturas cuadradas. Al cambiar el PNG, actualizar la
-versión de su URL en `og:image` y `twitter:image` para renovar las cachés sociales.
+The social card is `public/assets/og-portfolio.png` (1200 × 630), with an
+editable source in `design/og.html`. To regenerate it, capture that HTML at
+1200 × 630 after the fonts have loaded. The tagline and the domain stay within
+the central 630 × 630 so square thumbnails work. When the PNG changes, bump the
+version in its `og:image` and `twitter:image` URLs to refresh social caches.
 
-`npm run cloudflare:config` genera `public/_headers` con la CSP y su hash JSON-LD.
-`wrangler.jsonc` declara el Custom Domain de producción y un preview independiente.
-El workflow verifica y publica desde `main` con secretos de Actions configurados.
+`npm run cloudflare:config` generates `public/_headers` with the CSP and its
+JSON-LD hash. `wrangler.jsonc` declares the production Custom Domain and a
+separate preview. The workflow checks and publishes from `main` using the
+Actions secrets.
 
-Ver [Publicación y pendientes](docs/cloudflare-migration.md). Los commits locales
-no publican ni modifican DNS.
+See [Publishing and pending tasks](docs/cloudflare-migration.md) (in Spanish).
+Local commits don't publish anything or change DNS.
