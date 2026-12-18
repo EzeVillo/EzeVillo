@@ -13,7 +13,11 @@ createServer(async (request, response) => {
       return;
     }
     const url = new URL(request.url, `http://127.0.0.1:${port}`);
-    const path = resolve(root, `.${decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname)}`);
+    if (url.pathname === '/en') {
+      response.writeHead(307, { Location: '/en/' }).end();
+      return;
+    }
+    const path = resolve(root, `.${decodeURIComponent(url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname)}`);
     if (!path.startsWith(root.endsWith(sep) ? root : root + sep)) {
       response.writeHead(403).end('Forbidden');
       return;

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { projects, siteURL } from '../config/sites.mjs';
+import { pages, projects, siteURL } from '../config/sites.mjs';
 
 let checked = 0;
 async function get(url) {
@@ -30,7 +30,7 @@ async function page(url) {
   }));
   console.log(`OK ${url}: ${assets.size} assets`);
 }
-for (const site of [{ url: `${siteURL}/`, pages: [] }, ...projects]) {
+for (const site of [{ url: `${siteURL}/`, pages: pages.map(({ path }) => path.slice(1)).filter(Boolean) }, ...projects]) {
   const pages = ['', ...site.pages].map(path => new URL(path, site.url).href);
   await Promise.all(pages.map(page));
   const robots = await get(new URL('/robots.txt', site.url));

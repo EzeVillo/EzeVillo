@@ -213,3 +213,4 @@ h1,h2,h3{overflow-wrap:anywhere}.header-inner{flex-wrap:wrap}nav{flex-wrap:wrap}
 .glitch-agents li::before{content:'';width:5px;height:5px;flex-shrink:0;border-radius:1px;background:var(--glitch-coral)}
 @media(max-width:800px){.villotty-visual{border-right:0;border-bottom:1px solid var(--villotty-line)}.glitch-visual{border-right:0;border-bottom:1px solid var(--glitch-line)}}
 @media(max-width:620px){.villotty-visual,.glitch-visual{padding:25px 22px;gap:20px}.villotty-visual-headline,.glitch-visual-headline{font-size:clamp(1.65rem,6.8vw,2rem)}}
+nav .lang-switch{font-family:var(--mono);font-size:.75rem;font-weight:400;letter-spacing:.04em;line-height:1;border:1px solid #c6cfde;border-radius:6px;padding:5px 8px}nav .lang-switch:hover{border-color:var(--blue)}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<title>Tarjeta de contacto del perfil de GitHub · ezevillo</title>
+<!-- ?lang=es (por defecto) o ?lang=en -->
+<!-- Exportar a 1280 × 240 (deviceScaleFactor 2) con fondo transparente. Destino: assets/contact-es.png y assets/contact-en.png del repo EzeVillo/EzeVillo. -->
+<style>
+@font-face{font-family:Space;src:url('../../public/assets/space-grotesk-latin.woff2');font-weight:300 700}
+@font-face{font-family:Manrope;src:url('../../public/assets/manrope-latin.woff2');font-weight:200 800}
+@font-face{font-family:Plex;src:url('../../public/assets/ibm-plex-mono-latin.woff2');font-weight:400}
+*{box-sizing:border-box}
+html,body{width:1280px;height:240px;margin:0;overflow:hidden;background:transparent}
+.card{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;gap:40px;
+  background:#3155df;color:#fff;border-radius:22px;padding:0 56px;font-family:Manrope,sans-serif}
+.eyebrow{margin:0 0 14px;font-family:Plex,monospace;font-size:17px;letter-spacing:1px;color:#d3dcff}
+h2{margin:0;font-family:Space,sans-serif;font-size:52px;font-weight:600;letter-spacing:-2.2px;line-height:1.1}
+p.lead{margin:12px 0 0;max-width:640px;font-size:20px;line-height:1.6;color:#e0e7ff}
+.button{flex-shrink:0;background:#fff;color:#3155df;border-radius:10px;padding:18px 30px;font-size:20px;font-weight:700}
+[data-v]:not([data-v="es"]){display:none}html[data-lang=en] [data-v=es]{display:none}html[data-lang=en] [data-v=en]{display:flex}
+</style>
+<script>document.documentElement.dataset.lang=new URLSearchParams(location.search).get('lang')||'es'</script>
+<div class="card" data-v="es">
+  <div>
+    <p class="eyebrow">SIGAMOS LA CONVERSACIÓN</p>
+    <h2>¿Algo para construir?</h2>
+    <p class="lead">Si tenés un problema para resolver, una idea de producto o un proyecto para compartir, hablemos.</p>
+  </div>
+  <span class="button">Encontrame en LinkedIn</span>
+</div>
+<div class="card" data-v="en">
+  <div>
+    <p class="eyebrow">LET'S KEEP TALKING</p>
+    <h2>Something to build?</h2>
+    <p class="lead">If you have a problem to solve, a product idea or a project to share, let's talk.</p>
+  </div>
+  <span class="button">Find me on LinkedIn</span>
+</div>
+</html>

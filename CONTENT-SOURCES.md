@@ -31,6 +31,7 @@ Revisión de enlaces: 3 de noviembre de 2026. Las fuentes editoriales conservan 
 | Lectura breve de proyectos, foco en software y enlace de IA aplicada a Git Review | Ajuste solicitado por el usuario el 15 de octubre de 2026; capacidades resumidas a partir de las fuentes anteriores. El recorrido generado por un agente está descrito en README.es.md de ../git-review-workflow |
 | Eliminación de «Cómo trabajo» | Ajuste editorial aprobado por el usuario en esta conversación |
 | Redacción sobre motivación y contacto | Propuesta editorial; no es una cita literal del perfil |
+| Versión en inglés (`/en/`) | Traducción de la versión en español hecha por Claude Code el 17 de diciembre de 2026, a pedido del usuario; no agrega datos nuevos. Enlaza a las landings en inglés de Villotty, Git Review e IBIT to BTC; marca con «(ES)» las que sólo están en español |
 
 LinkedIn limitó la consulta directa. Se usó el contenido público indexado,
 complementado por GitHub y documentación local, sin iniciar sesión ni acceder

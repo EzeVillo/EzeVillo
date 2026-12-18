@@ -18,14 +18,23 @@ repository and Cloudflare Worker. The old public URLs redirect to their
 equivalent through `public/_redirects`. Project links are checked against
 `config/sites.mjs`.
 
-The social card is `public/assets/og-portfolio.png` (1200 × 630), with an
-editable source in `design/og.html`. To regenerate it, capture that HTML at
+The site is bilingual: Spanish at `/` (`public/index.html`) and English at
+`/en/` (`public/en/index.html`). Both pages are edited by hand. `npm run check`
+verifies that they keep the same sections, projects and images, and that their
+`hreflang` links, canonical URLs and the sitemap match `config/sites.mjs`.
+
+The social cards are `public/assets/og-portfolio.png` and
+`public/assets/og-portfolio-en.png` (1200 × 630), with editable sources in
+`design/og.html` and `design/og-en.html`. To regenerate a PNG, capture its HTML at
 1200 × 630 after the fonts have loaded. The tagline and the domain stay within
 the central 630 × 630 so square thumbnails work. When the PNG changes, bump the
 version in its `og:image` and `twitter:image` URLs to refresh social caches.
+The images of the GitHub profile README
+([EzeVillo/EzeVillo](https://github.com/EzeVillo/EzeVillo)) come from
+`design/github-profile/`, in both languages (`?lang=es` and `?lang=en`).
 
-`npm run cloudflare:config` generates `public/_headers` with the CSP and its
-JSON-LD hash. `wrangler.jsonc` declares the production Custom Domain and a
+`npm run cloudflare:config` generates `public/_headers` with each page's CSP and
+its JSON-LD hash. `wrangler.jsonc` declares the production Custom Domain and a
 separate preview. The workflow checks and publishes from `main` using the
 Actions secrets.
 

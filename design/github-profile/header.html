@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<title>Encabezado del perfil de GitHub · ezevillo</title>
+<!-- ?lang=es (por defecto) o ?lang=en -->
+<!-- Exportar a 1280 × 480 (deviceScaleFactor 2) con fondo transparente, después de cargar las fuentes.
+     Destino: assets/header-es.png y assets/header-en.png del repo EzeVillo/EzeVillo. -->
+<style>
+@font-face{font-family:Space;src:url('../../public/assets/space-grotesk-latin.woff2');font-weight:300 700}
+@font-face{font-family:Manrope;src:url('../../public/assets/manrope-latin.woff2');font-weight:200 800}
+@font-face{font-family:Plex;src:url('../../public/assets/ibm-plex-mono-latin.woff2');font-weight:400}
+*{box-sizing:border-box}
+html,body{width:1280px;height:480px;margin:0;overflow:hidden;background:transparent}
+.frame{position:absolute;inset:0;border-radius:28px;background:#f5f7fc;border:1px solid #dce3ef;overflow:hidden;
+  display:grid;grid-template-columns:1.32fr 1fr;gap:56px;align-items:center;padding:0 72px;color:#192a43;font-family:Manrope,sans-serif}
+.eyebrow{margin:0 0 22px;font-family:Plex,monospace;font-size:18px;letter-spacing:-.3px;color:#56657c}
+.bracket{color:#3155df;margin-right:10px;letter-spacing:-1.5px;font-size:19px}
+h1{margin:0;font-family:Space,sans-serif;font-size:70px;font-weight:600;line-height:1.04;letter-spacing:-4.4px}
+.hl{color:#3155df}
+.desc{margin:26px 0 0;max-width:500px;font-size:21px;line-height:1.6;color:#56657c}
+.desc strong{color:#192a43;font-weight:600}
+.foot{display:flex;margin-top:28px;font-family:Plex,monospace;font-size:17px;color:#56657c}
+.foot span+span{border-left:1px solid #bac6d9;padding-left:16px;margin-left:16px}
+.note{background:#e7edff;border:1px solid #ced9fc;border-radius:16px;transform:rotate(2deg);
+  box-shadow:11px 14px 0 #e0e6f6,0 23px 55px rgb(38 60 120 / 7%);overflow:hidden;margin-right:8px}
+.top,.bottom{display:flex;align-items:center;gap:11px;padding:13px 22px;background:#dce5ff;font-family:Plex,monospace;font-size:15px;color:#354f98;letter-spacing:.8px}
+.top{border-bottom:1px solid #cdd7f6}.bottom{justify-content:space-between;border-top:1px solid #cdd7f6;color:#4f649a;letter-spacing:0}
+.top .icon{font-size:24px;line-height:1}.top .corner{margin-left:auto;font-size:16px}
+.content{padding:24px 26px 22px}
+.path{margin:0 0 14px;font-family:Plex,monospace;font-size:15px;color:#62739a}
+.heading{margin:0;font-family:Space,sans-serif;font-size:31px;font-weight:500;letter-spacing:-1.4px;line-height:1.26}
+.heading span{color:#3155df;font-weight:700}
+.rule{margin:20px 0;border-top:1px dashed #b7c5e9}
+dl{margin:0;display:grid;gap:10px}dl div{display:flex;gap:12px;align-items:baseline}
+dt{min-width:66px;font-family:Plex,monospace;font-size:15px;color:#61749b}dd{margin:0;font-size:17px;font-weight:600}
+[data-v]:not([data-v="es"]){display:none}html[data-lang=en] [data-v=es]{display:none}html[data-lang=en] [data-v=en]{display:grid}
+</style>
+<script>document.documentElement.dataset.lang=new URLSearchParams(location.search).get('lang')||'es'</script>
+<div class="frame" data-v="es">
+  <div>
+    <p class="eyebrow"><span class="bracket">{ }</span>Ezequiel Villordo · Buenos Aires, AR</p>
+    <h1>Pensar, diseñar<br>y <span class="hl">construir software.</span></h1>
+    <p class="desc">Soy Ezequiel, <strong>desarrollador de software</strong>. Creo herramientas y productos propios a partir de problemas que me interesa resolver.</p>
+    <div class="foot"><span>Arquitectura</span><span>Productos propios</span><span>ezevillo.com</span></div>
+  </div>
+  <aside class="note">
+    <div class="top"><span class="icon">✳</span><span>SOFTWARE Y PRODUCTOS</span><span class="corner">⌘</span></div>
+    <div class="content">
+      <p class="path">~/ezevillo/ahora.md</p>
+      <p class="heading">Una buena idea<br>merece buen <span>software.</span></p>
+      <div class="rule"></div>
+      <dl>
+        <div><dt>foco</dt><dd>Herramientas y productos propios</dd></div>
+        <div><dt>motor</dt><dd>Curiosidad y problemas reales</dd></div>
+      </dl>
+    </div>
+    <div class="bottom"><span>entender → construir → mejorar</span><span>_</span></div>
+  </aside>
+</div>
+<div class="frame" data-v="en">
+  <div>
+    <p class="eyebrow"><span class="bracket">{ }</span>Ezequiel Villordo · Buenos Aires, AR</p>
+    <h1>Think, design<br>and <span class="hl">build software.</span></h1>
+    <p class="desc">I'm Ezequiel, a <strong>software developer</strong>. I build my own tools and products from problems I want to solve.</p>
+    <div class="foot"><span>Architecture</span><span>Own products</span><span>ezevillo.com</span></div>
+  </div>
+  <aside class="note">
+    <div class="top"><span class="icon">✳</span><span>SOFTWARE &amp; PRODUCTS</span><span class="corner">⌘</span></div>
+    <div class="content">
+      <p class="path">~/ezevillo/now.md</p>
+      <p class="heading">A good idea<br>deserves good <span>software.</span></p>
+      <div class="rule"></div>
+      <dl>
+        <div><dt>focus</dt><dd>My own tools and products</dd></div>
+        <div><dt>drive</dt><dd>Curiosity and real problems</dd></div>
+      </dl>
+    </div>
+    <div class="bottom"><span>understand → build → improve</span><span>_</span></div>
+  </aside>
+</div>
+</html>
