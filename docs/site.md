@@ -1,0 +1,47 @@
+# ezevillo.com
+
+**English** · [Español](site.es.md)
+
+Personal site of Ezequiel Villordo: [ezevillo.com](https://ezevillo.com).
+Static HTML and CSS, self-hosted fonts and no runtime dependencies.
+Requires Node.js 22 or later; CI uses Node.js 24.
+
+```sh
+npm run dev                 # http://127.0.0.1:4321
+npm run check               # HTML, links, assets, domain and CSP
+npm run cloudflare:check    # Package without publishing
+npm run check:live          # Check the published sites
+```
+
+`public/` contains only the portfolio. Each project has its own subdomain,
+repository and Cloudflare Worker. The old public URLs redirect to their
+equivalent through `public/_redirects`. Project links are checked against
+`config/sites.mjs`.
+
+The site is bilingual: Spanish at `/` (`public/index.html`) and English at
+`/en/` (`public/en/index.html`). Both pages are edited by hand. `npm run check`
+verifies that they keep the same sections, projects and images, and that their
+`hreflang` links, canonical URLs and the sitemap match `config/sites.mjs`.
+
+The social cards are `public/assets/og-portfolio.png` and
+`public/assets/og-portfolio-en.png` (1200 × 630), with editable sources in
+`design/og.html` and `design/og-en.html`. To regenerate a PNG, capture its HTML at
+1200 × 630 after the fonts have loaded. The tagline and the domain stay within
+the central 630 × 630 so square thumbnails work. When the PNG changes, bump the
+version in its `og:image` and `twitter:image` URLs to refresh social caches.
+
+This repository is also the GitHub profile: `README.md` and `README.es.md` at the
+root are what [github.com/EzeVillo](https://github.com/EzeVillo) shows. When a
+project is added, update both pages and both READMEs; `npm run check` fails if
+they don't list the same projects in the same order. The header and contact
+images in `assets/` come from `design/github-profile/`, in both languages
+(`?lang=es` and `?lang=en`).
+
+`npm run cloudflare:config` generates `public/_headers` with each page's CSP and
+its JSON-LD hash. `wrangler.jsonc` declares the production Custom Domain and a
+separate preview. The workflow checks and publishes from `main` using the
+Actions secrets. Changes that only touch the READMEs, `assets/` or `docs/` don't
+redeploy the site; the READMEs and `assets/` are still checked.
+
+See [Publishing and pending tasks](cloudflare-migration.md) (in Spanish).
+Local commits don't publish anything or change DNS.

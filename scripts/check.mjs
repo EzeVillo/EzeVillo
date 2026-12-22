@@ -11,8 +11,12 @@ const headers = await readFile(new URL('../public/_headers', import.meta.url), '
 const sitemap = await readFile(resolve(root, 'sitemap.xml'), 'utf8');
 const assets = new Set([...css.matchAll(/url\(['"]?(\/[^'"\)]+)['"]?\)/g)].map(match => match[1]));
 const structure = [];
+const repoRoot = fileURLToPath(new URL('../', import.meta.url));
+// Repositorios y sitios de los proyectos, en orden de aparición y sin repetir.
+const projectRepos = text => [...new Set([...text.matchAll(/href="https:\/\/github\.com\/EzeVillo\/([\w.-]+)|\]\(https:\/\/github\.com\/EzeVillo\/([\w.-]+)/g)].map(match => match[1] ?? match[2]))];
+const projectSites = text => [...new Set([...text.matchAll(/(?:href="|\]\()(https:\/\/(?:[\w-]+\.ezevillo\.com|x\.com)\/[^")]*)/g)].map(match => match[1]))].sort();
 
-for (const { path, lang, hreflang } of pages) {
+for (const { path, lang, hreflang, readme } of pages) {
   const name = `${path}index.html`;
   const html = await readFile(resolve(root, '.' + name), 'utf8');
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
@@ -51,6 +55,12 @@ for (const { path, lang, hreflang } of pages) {
     const expected = hreflang === 'en' ? enLink : link;
     assert.ok(html.includes(`href="${expected}"`), `${name}: falta el enlace al proyecto: ${expected}`);
   }
+  // El README del perfil de GitHub tiene que mostrar los mismos proyectos que la página de su idioma.
+  const readmeText = await readFile(resolve(repoRoot, readme), 'utf8');
+  assert.ok(projectRepos(html).length > 0, `${name}: no se encontraron repositorios de proyectos`);
+  assert.deepEqual(projectRepos(readmeText), projectRepos(html), `${readme} no lista los mismos repositorios, en el mismo orden, que ${name}`);
+  assert.deepEqual(projectSites(readmeText), projectSites(html), `${readme} no enlaza a los mismos sitios que ${name}`);
+  for (const match of readmeText.matchAll(/\b(?:src|href)="(?!https?:|#)([^"]+)"/g)) await access(resolve(repoRoot, match[1]));
   // Las versiones tienen que mostrar lo mismo: mismas imágenes, proyectos y secciones.
   structure.push({
     name,
@@ -62,4 +72,4 @@ for (const { name, shape } of structure.slice(1)) {
   assert.equal(shape, structure[0].shape, `${name} no tiene la misma estructura que ${structure[0].name}`);
 }
 for (const asset of assets) await access(resolve(root, '.' + (asset.endsWith('/') ? asset + 'index.html' : asset)));
-console.log(`OK: ${pages.length} páginas, ${assets.size} assets locales, anclas, referencias ARIA, hreflang y metadatos.`);
+console.log(`OK: ${pages.length} páginas, ${assets.size} assets locales, anclas, referencias ARIA, hreflang, metadatos y README del perfil.`);

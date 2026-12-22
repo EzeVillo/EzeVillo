@@ -2,6 +2,7 @@ name: Publicar portfolio en Cloudflare
 on:
   push:
     branches: [main]
+    paths-ignore: ['README.md', 'README.es.md', 'assets/**', 'docs/**']
   workflow_dispatch:
 permissions:
   contents: read
