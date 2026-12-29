@@ -65,7 +65,7 @@ for (const { path, lang, hreflang, readme } of pages) {
   structure.push({
     name,
     shape: [...html.matchAll(/<(article|section|img|video|figure|h[1-3])\b[^>]*>/g)]
-      .map(([tag, name]) => [name, name === 'section' ? '' : tag.match(/\bid="([^"]+)"/)?.[1] ?? '', (tag.match(/\bsrc="([^"]+)"/)?.[1] ?? '').replace(/-(?:es|en)\.mp4$/, '.mp4')].join(' ').trim()).join('\n'),
+      .map(([tag, name]) => [name, name === 'section' ? '' : tag.match(/\bid="([^"]+)"/)?.[1] ?? '', (tag.match(/\bsrc="([^"]+)"/)?.[1] ?? '').replace(/-(?:es|en)\.mp4(?=$|\?)/, '.mp4')].join(' ').trim()).join('\n'),
   });
 }
 for (const { name, shape } of structure.slice(1)) {
