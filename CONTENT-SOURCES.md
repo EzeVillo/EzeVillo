@@ -7,7 +7,8 @@ Revisión de enlaces: 3 de noviembre de 2026. Las fuentes editoriales conservan 
 | Nombre y experiencia backend | LinkedIn público indexado: https://ar.linkedin.com/in/ezevillo |
 | Supervielle y ubicación | LinkedIn y https://github.com/EzeVillo |
 | Formación UTN y voluntariado Somos Más | LinkedIn público indexado; no se afirma graduación |
-| Git Review: diff editable, correcciones en otra rama y recorridos de lectura | README.es.md y docs/media/vscode-poster-en.png de ../git-review-workflow |
+| Git Review: diff editable, correcciones en otra rama y recorridos de lectura | README.es.md de ../git-review-workflow |
+| Git Review: demo de VS Code (`git-review-demo-*.mp4` y su portada) y GIF del README | Capturas reales del 29 de diciembre de 2026, montadas con `scripts/marketing/run.sh --render vscode` de ../git-review-workflow |
 | IBIT to BTC: precisión decimal, fuentes, fechas y cotizaciones desactualizadas | README.md de ../ibit-to-btc |
 | IBIT to BTC: versiones argentina e internacional, idiomas, activos, monedas y costo equivalente por BTC | README.md, src/market.ts y src/view.ts de ../ibit-to-btc; https://ibit.ezevillo.com/ar/ y https://ibit.ezevillo.com/ |
 | IBIT to BTC: capturas del conversor y del costo equivalente por BTC | Dos imágenes proporcionadas por el usuario, conservadas completas en public/assets/ibit-conversor.png y public/assets/ibit-costo-btc.png |

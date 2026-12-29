@@ -29,7 +29,7 @@ for (const { path, lang, hreflang, readme } of pages) {
   for (const match of html.matchAll(/\baria-(?:controls|labelledby)="([^"]+)"/g)) {
     for (const id of match[1].split(' ')) assert.ok(ids.includes(id), `${name}: referencia ARIA sin destino: ${id}`);
   }
-  for (const match of html.matchAll(/\b(?:src|href)="(\/[^"#]*)"/g)) assets.add(match[1].split('?')[0]);
+  for (const match of html.matchAll(/\b(?:src|href|poster)="(\/[^"#]*)"/g)) assets.add(match[1].split('?')[0]);
 
   const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
   const profile = JSON.parse(jsonLd);
@@ -61,11 +61,11 @@ for (const { path, lang, hreflang, readme } of pages) {
   assert.deepEqual(projectRepos(readmeText), projectRepos(html), `${readme} no lista los mismos repositorios, en el mismo orden, que ${name}`);
   assert.deepEqual(projectSites(readmeText), projectSites(html), `${readme} no enlaza a los mismos sitios que ${name}`);
   for (const match of readmeText.matchAll(/\b(?:src|href)="(?!https?:|#)([^"]+)"/g)) await access(resolve(repoRoot, match[1]));
-  // Las versiones tienen que mostrar lo mismo: mismas imágenes, proyectos y secciones.
+  // Las versiones tienen que mostrar lo mismo: mismas imágenes, videos, proyectos y secciones.
   structure.push({
     name,
-    shape: [...html.matchAll(/<(article|section|img|figure|h[1-3])\b[^>]*>/g)]
-      .map(([tag, name]) => [name, name === 'section' ? '' : tag.match(/\bid="([^"]+)"/)?.[1] ?? '', tag.match(/\bsrc="([^"]+)"/)?.[1] ?? ''].join(' ').trim()).join('\n'),
+    shape: [...html.matchAll(/<(article|section|img|video|figure|h[1-3])\b[^>]*>/g)]
+      .map(([tag, name]) => [name, name === 'section' ? '' : tag.match(/\bid="([^"]+)"/)?.[1] ?? '', (tag.match(/\bsrc="([^"]+)"/)?.[1] ?? '').replace(/-(?:es|en)\.mp4$/, '.mp4')].join(' ').trim()).join('\n'),
   });
 }
 for (const { name, shape } of structure.slice(1)) {

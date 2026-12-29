@@ -23,7 +23,7 @@
 
 `Developer tooling`
 
-<a href="https://git-review.ezevillo.com/"><img src="public/assets/git-review-vscode.png" width="100%" alt="Git Review in VS Code: a guided walkthrough of the change next to the editable code"></a>
+<a href="https://git-review.ezevillo.com/"><img src="public/assets/git-review-demo.gif" width="100%" alt="In VS Code, Git Review leads to the file that matters and says why; the reviewer fixes the bug and the tests pass"></a>
 
 **Review a PR by editing and running the code.** A review workflow inside your editor, with an editable diff and test runs. Your fixes come back out on a separate branch. An AI agent can add a reading order that explains what to review and why.
 
