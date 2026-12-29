@@ -4,7 +4,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { siteURL, pages } from '../config/sites.mjs';
 
 const config = JSON.parse(await readFile(new URL('../wrangler.jsonc', import.meta.url), 'utf8'));
-assert.ok(!config.main && !config.services, 'El portfolio sólo sirve sus archivos estáticos');
+assert.ok(!config.services, 'El portfolio no depende de otros Workers');
+assert.deepEqual(config.assets.run_worker_first, ['/assets/*.mp4'], 'El Worker sólo atiende los videos');
 assert.deepEqual(config.routes, [{ pattern: new URL(siteURL).hostname, custom_domain: true }]);
 
 // Cada página tiene su propio JSON-LD, así que cada una lleva su CSP con el hash que le corresponde.

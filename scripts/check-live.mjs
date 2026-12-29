@@ -28,7 +28,15 @@ async function page(url) {
     assert.ok(!result.headers.get('content-type')?.includes('text/html'), `${asset}: devolvió HTML`);
     await result.arrayBuffer();
   }));
-  console.log(`OK ${url}: ${assets.size} assets`);
+  // Sin respuestas parciales, los videos se ven pero no se pueden adelantar.
+  const videos = origin === siteURL ? [...html.matchAll(/<video\b[^>]*\bsrc="([^"]+)"/g)].map(match => new URL(match[1], base).href) : [];
+  await Promise.all(videos.map(async video => {
+    checked++;
+    const result = await fetch(video, { headers: { Range: 'bytes=100-199' }, signal: AbortSignal.timeout(20_000) });
+    assert.equal(result.status, 206, `${video}: no se puede adelantar, HTTP ${result.status}`);
+    assert.equal((await result.arrayBuffer()).byteLength, 100, `${video}: tamaño del tramo`);
+  }));
+  console.log(`OK ${url}: ${assets.size} assets, ${videos.length} videos`);
 }
 for (const site of [{ url: `${siteURL}/`, pages: pages.map(({ path }) => path.slice(1)).filter(Boolean) }, ...projects]) {
   const pages = ['', ...site.pages].map(path => new URL(path, site.url).href);

@@ -12,6 +12,6 @@
     "cloudflare:check": "npx --yes wrangler@4.148.0 deploy --env \"\" --dry-run --outdir work/cloudflare-build",
     "cloudflare:deploy": "npx --yes wrangler@4.148.0 deploy --env \"\"",
     "cloudflare:preview": "npx --yes wrangler@4.148.0 deploy --env preview",
-    "check": "node --check scripts/serve.mjs && node scripts/cloudflare-config.mjs --check && node scripts/check.mjs"
+    "check": "node --check scripts/serve.mjs && node scripts/cloudflare-config.mjs --check && node scripts/check.mjs && node --test scripts/range.test.mjs"
   }
 }

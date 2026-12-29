@@ -17,6 +17,11 @@ Los cuatro Workers sirven sus archivos directamente. El portfolio usa
 en `https://ibit.ezevillo.com/ar/`. Truco instala su PWA en la raíz de su subdominio.
 Cada `robots.txt` anuncia únicamente el sitemap de su propio host.
 
+Los videos del portfolio (`/assets/*.mp4`) son la excepción: pasan por
+`cloudflare/worker.mjs`. Los assets estáticos de Cloudflare ignoran `Range` y
+devuelven el archivo entero, y así el navegador no puede adelantar un video. El
+Worker responde el tramo pedido con un 206.
+
 ## Estado publicado
 
 Los cinco repositorios se subieron a sus ramas principales y los cuatro frontends
