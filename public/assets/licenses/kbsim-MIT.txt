@@ -1,4 +1,4 @@
-kbsim: grabaciones de teclas Cherry MX Black usadas en el sonido de villotty-demo-es.mp4 y villotty-demo-en.mp4
+kbsim: grabaciones de teclas Cherry MX Black usadas en el sonido de villotty-demo-es.mp4, villotty-demo-en.mp4, ibit-demo-es.mp4 e ibit-demo-en.mp4
 https://github.com/tplai/kbsim
 
 Copyright (c) Thomas Lai

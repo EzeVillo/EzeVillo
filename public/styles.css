@@ -87,13 +87,12 @@ h1,h2,h3{overflow-wrap:anywhere}.header-inner{flex-wrap:wrap}nav{flex-wrap:wrap}
   color:var(--ibit-text);
   border-right:1px solid var(--ibit-line);
 }
-.ibit-visual-heading,.ibit-screenshots{width:100%;max-width:596px;margin-inline:auto}
+.ibit-visual-heading{width:100%;max-width:596px;margin-inline:auto}
 .ibit-visual-label{display:block;font-family:var(--mono);font-size:.75rem;line-height:1.5;letter-spacing:.1em;color:var(--ibit-muted)}
 .ibit-visual-headline{display:block;margin-top:13px;font-family:var(--display);font-size:clamp(1.65rem,2.3vw,2rem);font-weight:500;line-height:1.18;letter-spacing:-.045em;text-wrap:balance}
 .ibit-visual-headline>span{color:var(--ibit-blue)}
-.ibit-screenshots{display:grid;gap:14px}
-.ibit-screenshots img{width:100%;border:1px solid var(--ibit-line);border-radius:8px;box-shadow:0 12px 28px rgb(0 0 0 / 16%)}
-.ibit-screenshots-caption{font-family:var(--mono);font-size:.75rem;line-height:1.5;color:var(--ibit-muted);text-align:center}
+.ibit-visual video{border:1px solid var(--ibit-line);box-shadow:0 12px 28px rgb(0 0 0 / 24%)}
+.ibit-visual-caption{font-family:var(--mono);font-size:.75rem;line-height:1.5;color:var(--ibit-muted);text-align:center;text-wrap:balance}
 .truco-visual{
   --truco-bg:#062a1d;
   --truco-gold:#ffc248;
@@ -208,7 +207,7 @@ h1,h2,h3{overflow-wrap:anywhere}.header-inner{flex-wrap:wrap}nav{flex-wrap:wrap}
 .villotty-visual-headline,.glitch-visual-headline{display:block;margin-top:13px;font-family:var(--display);font-size:clamp(1.65rem,2.3vw,2rem);font-weight:500;line-height:1.18;letter-spacing:-.045em;text-wrap:balance}
 .villotty-visual-headline>span{color:#3a5a96}
 .glitch-visual-headline>span{color:var(--glitch-violet)}
-.villotty-visual video,.glitch-visual video{display:block;width:100%;max-width:596px;height:auto;margin-inline:auto;border-radius:10px}
+.villotty-visual video,.ibit-visual video,.glitch-visual video{display:block;width:100%;max-width:596px;height:auto;margin-inline:auto;border-radius:10px}
 .villotty-visual video{border:1px solid #2a3548;box-shadow:0 12px 26px rgb(18 32 60 / 20%)}
 .glitch-visual video{border:1px solid var(--glitch-line);box-shadow:0 12px 28px rgb(0 0 0 / 24%)}
 .glitch-agents{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:0;padding:17px 0 0;border-top:1px solid var(--glitch-line);list-style:none;font-family:var(--mono);font-size:.75rem;line-height:1.5;color:var(--glitch-muted)}
