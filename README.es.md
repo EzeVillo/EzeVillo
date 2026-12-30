@@ -23,7 +23,7 @@
 
 `Developer tooling`
 
-<a href="https://git-review.ezevillo.com/"><img src="public/assets/git-review-demo.gif" width="100%" alt="En VS Code, Git Review lleva al archivo que importa y dice por qué; el revisor corrige el error y pasan los tests"></a>
+<a href="https://git-review.ezevillo.com/"><img src="public/assets/git-review-demo-es.gif" width="100%" alt="En VS Code, Git Review lleva al archivo que importa y dice por qué; el revisor corrige el error y pasan los tests"></a>
 
 **Revisá un PR editando y ejecutando el código.** Un workflow de revisión dentro del editor, con diff editable y ejecución de tests. Las correcciones se extraen a una rama separada. Un agente de IA puede aportar un recorrido de lectura que explica qué revisar y por qué.
 
