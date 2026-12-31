@@ -12,4 +12,64 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ezevillo.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ezevillo.com/en/"/>
   </url>
+  <url>
+    <loc>https://ezevillo.com/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ezevillo.com/blog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ezevillo.com/en/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ezevillo.com/en/blog/"/>
+  </url>
+  <url>
+    <loc>https://ezevillo.com/en/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ezevillo.com/blog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ezevillo.com/en/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ezevillo.com/en/blog/"/>
+  </url>
+  <url>
+    <loc>https://ezevillo.com/blog/nodo-de-bitcoin-en-una-tablet/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ezevillo.com/blog/nodo-de-bitcoin-en-una-tablet/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ezevillo.com/en/blog/bitcoin-node-on-a-tablet/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ezevillo.com/en/blog/bitcoin-node-on-a-tablet/"/>
+  </url>
+  <url>
+    <loc>https://ezevillo.com/en/blog/bitcoin-node-on-a-tablet/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ezevillo.com/blog/nodo-de-bitcoin-en-una-tablet/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ezevillo.com/en/blog/bitcoin-node-on-a-tablet/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ezevillo.com/en/blog/bitcoin-node-on-a-tablet/"/>
+  </url>
+  <url>
+    <loc>https://ezevillo.com/blog/de-shell-a-go/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ezevillo.com/blog/de-shell-a-go/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ezevillo.com/en/blog/from-shell-to-go/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ezevillo.com/en/blog/from-shell-to-go/"/>
+  </url>
+  <url>
+    <loc>https://ezevillo.com/en/blog/from-shell-to-go/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ezevillo.com/blog/de-shell-a-go/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ezevillo.com/en/blog/from-shell-to-go/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ezevillo.com/en/blog/from-shell-to-go/"/>
+  </url>
+  <url>
+    <loc>https://ezevillo.com/blog/tablet-como-monitor-tactil/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ezevillo.com/blog/tablet-como-monitor-tactil/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ezevillo.com/en/blog/tablet-as-a-touch-monitor/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ezevillo.com/en/blog/tablet-as-a-touch-monitor/"/>
+  </url>
+  <url>
+    <loc>https://ezevillo.com/en/blog/tablet-as-a-touch-monitor/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ezevillo.com/blog/tablet-como-monitor-tactil/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ezevillo.com/en/blog/tablet-as-a-touch-monitor/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ezevillo.com/en/blog/tablet-as-a-touch-monitor/"/>
+  </url>
+  <url>
+    <loc>https://ezevillo.com/blog/truco-y-nash/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ezevillo.com/blog/truco-y-nash/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ezevillo.com/en/blog/truco-and-nash/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ezevillo.com/en/blog/truco-and-nash/"/>
+  </url>
+  <url>
+    <loc>https://ezevillo.com/en/blog/truco-and-nash/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ezevillo.com/blog/truco-y-nash/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ezevillo.com/en/blog/truco-and-nash/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ezevillo.com/en/blog/truco-and-nash/"/>
+  </url>
 </urlset>

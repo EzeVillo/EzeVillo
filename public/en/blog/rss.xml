@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Blog · Ezequiel Villordo</title>
+    <link>https://ezevillo.com/en/blog/</link>
+    <description>Posts and projects by Ezequiel Villordo.</description>
+    <language>en</language>
+    <item>
+      <title>I turned an old tablet into a touch monitor</title>
+      <link>https://ezevillo.com/en/blog/tablet-as-a-touch-monitor/</link>
+      <guid>https://ezevillo.com/en/blog/tablet-as-a-touch-monitor/</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Over a cable, at 30 frames per second, with a finger as the mouse. The hardest part was a hang that depended on the exact size of the data.</description>
+    </item>
+    <item>
+      <title>I moved 50,000 lines of shell to Go</title>
+      <link>https://ezevillo.com/en/blog/from-shell-to-go/</link>
+      <guid>https://ezevillo.com/en/blog/from-shell-to-go/</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Eight working days for the CLI, then a night and a morning for the tests. What broke along the way, and how I kept the behavior from changing.</description>
+    </item>
+    <item>
+      <title>I used math to break my own variant of Argentine truco</title>
+      <link>https://ezevillo.com/en/blog/truco-and-nash/</link>
+      <guid>https://ezevillo.com/en/blog/truco-and-nash/</guid>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
+      <description>My friends and I invented a variant of truco, and some plays were too good. I wanted to know the right way to play it.</description>
+    </item>
+    <item>
+      <title>A Bitcoin node on a 2014 tablet</title>
+      <link>https://ezevillo.com/en/blog/bitcoin-node-on-a-tablet/</link>
+      <guid>https://ezevillo.com/en/blog/bitcoin-node-on-a-tablet/</guid>
+      <pubDate>Wed, 23 Sep 2026 12:00:00 GMT</pubDate>
+      <description>An LG with less than 1 GB of RAM that validates the whole chain. It needed a new system, a sync done somewhere else, and a fight for every megabyte.</description>
+    </item>
+  </channel>
+</rss>

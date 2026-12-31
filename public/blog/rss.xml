@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Blog · Ezequiel Villordo</title>
+    <link>https://ezevillo.com/blog/</link>
+    <description>Posts y proyectos de Ezequiel Villordo.</description>
+    <language>es</language>
+    <item>
+      <title>Convertí una tablet vieja en un monitor táctil</title>
+      <link>https://ezevillo.com/blog/tablet-como-monitor-tactil/</link>
+      <guid>https://ezevillo.com/blog/tablet-como-monitor-tactil/</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Por cable, a 30 cuadros por segundo y con el dedo como mouse. Lo más difícil fue un cuelgue que dependía del tamaño exacto de los datos.</description>
+    </item>
+    <item>
+      <title>Migré 50.000 líneas de shell a Go</title>
+      <link>https://ezevillo.com/blog/de-shell-a-go/</link>
+      <guid>https://ezevillo.com/blog/de-shell-a-go/</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Ocho días de trabajo para la CLI y una noche y una mañana para los tests. Qué se rompió en el camino y cómo evité que cambiara el comportamiento.</description>
+    </item>
+    <item>
+      <title>Rompí con matemática mi propia variante del truco argentino</title>
+      <link>https://ezevillo.com/blog/truco-y-nash/</link>
+      <guid>https://ezevillo.com/blog/truco-y-nash/</guid>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Inventamos una variante con amigos y había jugadas demasiado buenas. Quise saber cuál era la forma correcta de jugar.</description>
+    </item>
+    <item>
+      <title>Un nodo de Bitcoin en una tablet de 2014</title>
+      <link>https://ezevillo.com/blog/nodo-de-bitcoin-en-una-tablet/</link>
+      <guid>https://ezevillo.com/blog/nodo-de-bitcoin-en-una-tablet/</guid>
+      <pubDate>Wed, 23 Sep 2026 12:00:00 GMT</pubDate>
+      <description>Una LG con menos de 1 GB de RAM que valida toda la cadena. Hubo que cambiarle el sistema, sincronizar en otro lado y pelear por cada mega.</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fc">
+    <title>I turned an old tablet into a touch monitor · ezevillo</title>
+    <meta name="description" content="Over a cable, at 30 frames per second, with a finger as the mouse. The hardest part was a hang that depended on the exact size of the data.">
+    <link rel="canonical" href="https://ezevillo.com/en/blog/tablet-as-a-touch-monitor/">
+    <link rel="alternate" hreflang="es" href="https://ezevillo.com/blog/tablet-como-monitor-tactil/">
+    <link rel="alternate" hreflang="en" href="https://ezevillo.com/en/blog/tablet-as-a-touch-monitor/">
+    <link rel="alternate" hreflang="x-default" href="https://ezevillo.com/en/blog/tablet-as-a-touch-monitor/">
+    <link rel="alternate" type="application/rss+xml" title="Blog · Ezequiel Villordo" href="/en/blog/rss.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="I turned an old tablet into a touch monitor · ezevillo">
+    <meta property="og:description" content="Over a cable, at 30 frames per second, with a finger as the mouse. The hardest part was a hang that depended on the exact size of the data.">
+    <meta property="og:url" content="https://ezevillo.com/en/blog/tablet-as-a-touch-monitor/">
+    <meta property="og:site_name" content="ezevillo">
+    <meta property="og:image" content="https://ezevillo.com/assets/blog/tablet-monitor.jpg">
+    <meta property="og:image:alt" content="The desk with two monitors and, below them, the tablet as a third screen, showing the Truco a 3 scorekeeper and the Windows taskbar">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/blog.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"I turned an old tablet into a touch monitor","description":"Over a cable, at 30 frames per second, with a finger as the mouse. The hardest part was a hang that depended on the exact size of the data.","image":"https://ezevillo.com/assets/blog/tablet-monitor.jpg","inLanguage":"en","url":"https://ezevillo.com/en/blog/tablet-as-a-touch-monitor/","author":{"@type":"Person","name":"Ezequiel Villordo","url":"https://ezevillo.com/"}}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/en/" aria-label="ezevillo, home">ezevillo<span class="brand-dot">.</span></a>
+        <nav aria-label="Main navigation">
+          <a href="/en/#projects">Projects</a>
+          <a class="nav-current" href="/en/blog/">Blog</a>
+          <a href="/en/#about">About me</a>
+          <a class="lang-switch" href="/blog/tablet-como-monitor-tactil/" hreflang="es" lang="es" aria-label="Versión en español">ES</a>
+        </nav>
+        <a class="header-contact" href="/en/#contact">Let's talk</a>
+      </div>
+    </header>
+
+    <main id="content" class="container">
+      <article class="post">
+        <header>
+          <a class="post-back" href="/en/blog/"><span aria-hidden="true">←</span> All posts</a>
+          <h1>I turned an old tablet into a touch monitor</h1>
+          <p class="post-summary">Over a cable, at 30 frames per second, with a finger as the mouse. The hardest part was a hang that depended on the exact size of the data.</p>
+          <p class="post-meta"><span>Glitch</span><span>Made on <time datetime="2026-12-31">December 31, 2026</time></span></p>
+        </header>
+        <div class="post-body">
+<p>Glitch is a pet that lives on an LG G Pad 7.0 from 2014, next to my computer. It tells me when an AI agent has finished or needs permission for something.</p>
+<p>The tablet has a 7-inch screen, a quad-core 1.2 GHz processor, 878 MB of usable RAM and Android 5.</p>
+<p>On December 30, at 11:56 pm, I decided it should also be an extra monitor. Fifteen minutes later it was already showing part of my screen. By 1:08 it worked with a finger, and by 1:25 I had restarted the computer and it was still working.</p>
+<h2>How it works</h2>
+<ol>
+<li>A driver makes Windows believe there is one more monitor, at 1280 × 800, the tablet&#39;s resolution.</li>
+<li>The graphics card captures that screen and compresses it.</li>
+<li>The video travels over the USB cable and the tablet draws it.</li>
+<li>Touches come back over the same cable, and Windows receives them as if from a touch screen.</li>
+</ol>
+<p>The driver is <a href="https://github.com/VirtualDrivers/Virtual-Display-Driver">Virtual Display Driver</a>, an open project. The rest is in Glitch.</p>
+<h2>It had to be over the cable</h2>
+<p>There were two options for sending the video:</p>
+<ul>
+<li><strong>Over Wi-Fi</strong>, the way Glitch already worked. In early December the USB connection kept dropping, so I had moved it to the network.</li>
+<li><strong>Over the cable</strong>, which was already plugged in to charge the tablet. That way the video doesn&#39;t depend on the network.</li>
+</ul>
+<p>I chose the cable. Windows showed the tablet&#39;s files without any trouble, so the cable worked. Two things were failing:</p>
+<ul>
+<li><strong>The computer couldn&#39;t find it.</strong> The new version of <code>adb</code>, the program that talks to Android, doesn&#39;t get along with LG&#39;s 2014 driver. It has a compatibility option that solves it.</li>
+<li><strong>The connection dropped.</strong> A harmless query, asking for the list of open connections, takes down the service on that Android. The solution was to never make it.</li>
+</ul>
+<h2>The 512-byte hang</h2>
+<p>With a still picture it worked perfectly. When I added touch and things started to move, the video froze.</p>
+<p>USB sends data in 512-byte packets. The receiver knows a transfer has ended when a shorter packet arrives. If the transfer is <strong>an exact multiple of 512</strong>, there is no shorter packet, and the tablet keeps waiting for something that never comes.</p>
+<p>The size of each video frame changes all the time, so sooner or later one landed on it. To confirm it, I forced transfers of that size, and it hung three times out of three.</p>
+<p>The fix is to add a few bytes of padding so that none of them has that size. The first attempt solved half of it: it stopped hanging, but dropped to 14 frames per second. I also had to adjust how much data could be on its way at once.</p>
+<p>It ended up at <strong>30 frames per second</strong>, with about 27 milliseconds between the computer sending the picture and the tablet drawing it. That number doesn&#39;t include the capture.</p>
+<h2>Using it with a finger</h2>
+<div class="post-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>On the tablet</th>
+<th>On Windows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tap</td>
+<td>Click</td>
+</tr>
+<tr>
+<td>Swipe</td>
+<td>Scroll</td>
+</tr>
+<tr>
+<td>Press and hold</td>
+<td>Right click</td>
+</tr>
+<tr>
+<td>Two fingers</td>
+<td>Zoom</td>
+</tr>
+<tr>
+<td>Three fingers, one second</td>
+<td>Turn the monitor off</td>
+</tr>
+</tbody></table></div>
+<p>There is one limit set by Windows: windows opened as administrator can&#39;t be touched this way.</p>
+<h2>The details you find by using it</h2>
+<p><strong>If I unplug the cable, the monitor goes away instantly.</strong> Otherwise, windows stay on a screen that no longer exists.</p>
+<p><strong>While it&#39;s a monitor, Glitch doesn&#39;t ask anything.</strong> If I&#39;m using it that way, I&#39;m at the computer. It only plays its sounds.</p>
+<p><strong>If I lock the PC, Glitch comes back.</strong> At first it didn&#39;t until you pressed Enter. The lock screen that shows the time still counts as your desktop, and I had to ask Windows in another way.</p>
+<p><strong>Now everything goes over the cable</strong>, including notifications and permissions. If it&#39;s unplugged, it continues over Wi-Fi. In the test it took less than half a second to switch.</p>
+        </div>
+        <footer><nav aria-label="Post links"><a class="text-link" href="https://github.com/EzeVillo/glitch" target="_blank" rel="noopener noreferrer">See the project</a></nav><a class="post-back" href="/en/blog/"><span aria-hidden="true">←</span> All posts</a></footer>
+      </article>
+    </main>
+
+    <footer class="container site-footer"><a class="brand" href="/en/">ezevillo<span class="brand-dot">.</span></a><p>There's always something else to build.</p><div><a href="/en/blog/rss.xml">RSS</a><a href="https://github.com/EzeVillo" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/ezevillo/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></footer>
+  </body>
+</html>

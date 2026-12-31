@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fc">
+    <title>Convertí una tablet vieja en un monitor táctil · ezevillo</title>
+    <meta name="description" content="Por cable, a 30 cuadros por segundo y con el dedo como mouse. Lo más difícil fue un cuelgue que dependía del tamaño exacto de los datos.">
+    <link rel="canonical" href="https://ezevillo.com/blog/tablet-como-monitor-tactil/">
+    <link rel="alternate" hreflang="es" href="https://ezevillo.com/blog/tablet-como-monitor-tactil/">
+    <link rel="alternate" hreflang="en" href="https://ezevillo.com/en/blog/tablet-as-a-touch-monitor/">
+    <link rel="alternate" hreflang="x-default" href="https://ezevillo.com/en/blog/tablet-as-a-touch-monitor/">
+    <link rel="alternate" type="application/rss+xml" title="Blog · Ezequiel Villordo" href="/blog/rss.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:title" content="Convertí una tablet vieja en un monitor táctil · ezevillo">
+    <meta property="og:description" content="Por cable, a 30 cuadros por segundo y con el dedo como mouse. Lo más difícil fue un cuelgue que dependía del tamaño exacto de los datos.">
+    <meta property="og:url" content="https://ezevillo.com/blog/tablet-como-monitor-tactil/">
+    <meta property="og:site_name" content="ezevillo">
+    <meta property="og:image" content="https://ezevillo.com/assets/blog/tablet-monitor.jpg">
+    <meta property="og:image:alt" content="El escritorio con dos monitores y, debajo, la tablet como tercera pantalla, con el anotador de Truco a 3 y la barra de tareas de Windows">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/blog.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Convertí una tablet vieja en un monitor táctil","description":"Por cable, a 30 cuadros por segundo y con el dedo como mouse. Lo más difícil fue un cuelgue que dependía del tamaño exacto de los datos.","image":"https://ezevillo.com/assets/blog/tablet-monitor.jpg","inLanguage":"es","url":"https://ezevillo.com/blog/tablet-como-monitor-tactil/","author":{"@type":"Person","name":"Ezequiel Villordo","url":"https://ezevillo.com/"}}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Ir al contenido</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="ezevillo, inicio">ezevillo<span class="brand-dot">.</span></a>
+        <nav aria-label="Navegación principal">
+          <a href="/#proyectos">Proyectos</a>
+          <a class="nav-current" href="/blog/">Blog</a>
+          <a href="/#sobre-mi">Sobre mí</a>
+          <a class="lang-switch" href="/en/blog/tablet-as-a-touch-monitor/" hreflang="en" lang="en" aria-label="English version">EN</a>
+        </nav>
+        <a class="header-contact" href="/#contacto">Hablemos</a>
+      </div>
+    </header>
+
+    <main id="contenido" class="container">
+      <article class="post">
+        <header>
+          <a class="post-back" href="/blog/"><span aria-hidden="true">←</span> Todos los posts</a>
+          <h1>Convertí una tablet vieja en un monitor táctil</h1>
+          <p class="post-summary">Por cable, a 30 cuadros por segundo y con el dedo como mouse. Lo más difícil fue un cuelgue que dependía del tamaño exacto de los datos.</p>
+          <p class="post-meta"><span>Glitch</span><span>Hecho el <time datetime="2026-12-31">31 de diciembre de 2026</time></span></p>
+        </header>
+        <div class="post-body">
+<p>Glitch es una mascota que vive en una LG G Pad 7.0 de 2014, al lado de mi computadora. Me avisa cuándo un agente de IA terminó o necesita permiso para algo.</p>
+<p>La tablet tiene una pantalla de 7 pulgadas, un procesador de cuatro núcleos a 1,2 GHz, 878 MB de RAM utilizables y Android 5.</p>
+<p>El 30 de diciembre, a las 23:56, decidí que también fuera un monitor extra. Quince minutos después ya mostraba una parte de mi pantalla. A la 1:08 funcionaba con el dedo, y a la 1:25 había reiniciado la computadora y seguía andando.</p>
+<h2>Cómo funciona</h2>
+<ol>
+<li>Un driver le hace creer a Windows que hay un monitor más, de 1280 × 800, la resolución de la tablet.</li>
+<li>La placa de video captura esa pantalla y la comprime.</li>
+<li>El video viaja por el cable USB y la tablet lo dibuja.</li>
+<li>Los toques vuelven por el mismo cable y Windows los recibe como si fuera una pantalla táctil.</li>
+</ol>
+<p>El driver es <a href="https://github.com/VirtualDrivers/Virtual-Display-Driver">Virtual Display Driver</a>, un proyecto abierto. Lo demás está en Glitch.</p>
+<h2>Tenía que ser por cable</h2>
+<p>Había dos opciones para mandar el video:</p>
+<ul>
+<li><strong>Por Wi-Fi</strong>, como ya funcionaba Glitch. A principios de diciembre la conexión por USB se cortaba y lo había pasado a la red.</li>
+<li><strong>Por el cable</strong>, que ya estaba enchufado para cargar la tablet. Así el video no depende de la red.</li>
+</ul>
+<p>Elegí el cable. Windows mostraba los archivos de la tablet sin problema, así que el cable andaba. Lo que fallaba eran dos cosas:</p>
+<ul>
+<li><strong>La computadora no la encontraba.</strong> <code>adb</code>, el programa que habla con Android, en su versión nueva no se entiende con el driver de LG de 2014. Tiene una opción de compatibilidad que lo resuelve.</li>
+<li><strong>La conexión se caía.</strong> Una consulta inofensiva, pedir la lista de conexiones abiertas, tumba el servicio en ese Android. La solución fue no hacerla nunca.</li>
+</ul>
+<h2>El cuelgue de los 512 bytes</h2>
+<p>Con la imagen quieta andaba perfecto. Cuando agregué el toque y empezó a haber movimiento, el video se trababa.</p>
+<p>El USB manda los datos en paquetes de 512 bytes. El que recibe sabe que un envío terminó cuando llega un paquete más corto. Si el envío mide <strong>justo un múltiplo de 512</strong>, no hay paquete corto, y la tablet se queda esperando algo que nunca llega.</p>
+<p>Como el tamaño de cada cuadro de video cambia todo el tiempo, tarde o temprano alguno caía justo. Para confirmarlo se forzaron envíos de ese tamaño, y se colgó tres de tres.</p>
+<p>El arreglo es agregar unos bytes de relleno para que ninguno mida eso. El primer intento lo resolvió a medias: dejó de colgarse, pero cayó a 14 cuadros por segundo. Hubo que ajustar también cuántos datos podían estar en camino a la vez.</p>
+<p>Quedó en <strong>30 cuadros por segundo</strong>, con unos 27 milisegundos entre que la computadora manda la imagen y la tablet la dibuja. Ese número no incluye la captura.</p>
+<h2>Usarlo con el dedo</h2>
+<div class="post-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>En la tablet</th>
+<th>En Windows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Un toque</td>
+<td>Clic</td>
+</tr>
+<tr>
+<td>Deslizar</td>
+<td>Desplazar</td>
+</tr>
+<tr>
+<td>Mantener apretado</td>
+<td>Clic derecho</td>
+</tr>
+<tr>
+<td>Dos dedos</td>
+<td>Zoom</td>
+</tr>
+<tr>
+<td>Tres dedos, un segundo</td>
+<td>Apagar el monitor</td>
+</tr>
+</tbody></table></div>
+<p>Hay un límite que puso Windows: no se pueden tocar así las ventanas abiertas como administrador.</p>
+<h2>Los detalles que aparecen al usarlo</h2>
+<p><strong>Si desconecto el cable, el monitor se va al instante.</strong> Si no, las ventanas quedan en una pantalla que ya no existe.</p>
+<p><strong>Mientras es monitor, Glitch no pregunta nada.</strong> Si la estoy usando así, es porque estoy en la computadora. Sólo hace los sonidos.</p>
+<p><strong>Si bloqueo la PC, vuelve Glitch.</strong> Al principio no lo hacía hasta que apretabas Enter. La pantalla de bloqueo que muestra la hora todavía cuenta como tu escritorio, y hubo que preguntarle a Windows de otra manera.</p>
+<p><strong>Ahora todo va por el cable</strong>, también los avisos y los permisos. Si se desconecta, sigue por Wi-Fi. En la prueba tardó menos de medio segundo en cambiar.</p>
+        </div>
+        <footer><nav aria-label="Enlaces del post"><a class="text-link" href="https://github.com/EzeVillo/glitch" target="_blank" rel="noopener noreferrer">Ver el proyecto</a></nav><a class="post-back" href="/blog/"><span aria-hidden="true">←</span> Todos los posts</a></footer>
+      </article>
+    </main>
+
+    <footer class="container site-footer"><a class="brand" href="/">ezevillo<span class="brand-dot">.</span></a><p>Siempre hay algo más para construir.</p><div><a href="/blog/rss.xml">RSS</a><a href="https://github.com/EzeVillo" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/ezevillo/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></footer>
+  </body>
+</html>

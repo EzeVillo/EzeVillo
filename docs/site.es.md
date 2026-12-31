@@ -23,6 +23,25 @@ El sitio es bilingüe: español en `/` (`public/index.html`) e inglés en `/en/`
 verifica que mantengan las mismas secciones, proyectos e imágenes, y que sus
 `hreflang`, URLs canónicas y el sitemap coincidan con `config/sites.mjs`.
 
+## Blog
+
+El blog está en `/blog/` y `/en/blog/`. Cada post es una carpeta de `content/blog/` con
+`es.md`, `en.md` o los dos; si falta un idioma, el post sale sólo en el otro. Al comienzo
+de cada archivo van `title`, `slug`, `date`, `topic`, `summary`, `image` e `imageAlt`, y opcionalmente `project`, `linkedin` y `x` con los enlaces del final.
+
+Con `draft: true`, el post se ve en `npm run dev` pero no se publica. Para publicarlo,
+quitar esa línea y ejecutar `npm run blog`, que rehace `public/blog/`,
+`public/en/blog/` y el sitemap. Esas carpetas no se editan a mano. Requiere `npm install`.
+
+`date` es la fecha en que se hizo el proyecto y se muestra como «Hecho el…». Un borrador puede
+no tener `image` todavía.
+
+La imagen es un PNG o JPG de 1200 × 630 en `public/assets/blog/`; se ve en la lista y como
+vista previa en LinkedIn y X. Las fuentes editables están en `design/blog/` y se exportan
+capturando su HTML a ese tamaño.
+
+## Portadas y perfil
+
 Las portadas sociales están en `public/assets/og-portfolio.png` y
 `public/assets/og-portfolio-en.png` (1200 × 630), con fuentes editables en
 `design/og.html` y `design/og-en.html`. Para regenerar un PNG, capturar su HTML a 1200 × 630

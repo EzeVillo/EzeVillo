@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { withRange } from '../cloudflare/range.mjs';
+import { renderBlog } from './blog.mjs';
 
 const root = fileURLToPath(new URL('../public/', import.meta.url));
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.mp4': 'video/mp4', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8' };
@@ -14,8 +15,8 @@ createServer(async (request, response) => {
       return;
     }
     const url = new URL(request.url, `http://127.0.0.1:${port}`);
-    if (url.pathname === '/en') {
-      response.writeHead(307, { Location: '/en/' }).end();
+    if (/^\/(?:en|(?:en\/)?blog(?:\/[a-z0-9-]+)?)$/.test(url.pathname)) {
+      response.writeHead(307, { Location: `${url.pathname}/` }).end();
       return;
     }
     const path = resolve(root, `.${decodeURIComponent(url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname)}`);
@@ -23,7 +24,10 @@ createServer(async (request, response) => {
       response.writeHead(403).end('Forbidden');
       return;
     }
-    const body = await readFile(path);
+    // El blog se arma en cada pedido, con borradores, para ver los cambios al recargar.
+    const blog = /^\/(?:en\/)?blog\//.test(url.pathname);
+    const body = blog ? (await renderBlog({ drafts: true })).get(url.pathname.endsWith('/') ? `${url.pathname}index.html` : url.pathname) : await readFile(path);
+    if (body === undefined) throw Object.assign(new Error('No existe'), { code: 'ENOENT' });
     const headers = { 'Content-Type': types[extname(path)] || 'application/octet-stream', 'Cache-Control': 'no-store' };
     if (extname(path) === '.mp4') {
       const result = await withRange(new Request(url, { method: request.method, headers: request.headers.range ? { Range: request.headers.range } : {} }), new Response(body, { headers }));
@@ -33,7 +37,12 @@ createServer(async (request, response) => {
     }
     response.writeHead(200, headers);
     response.end(request.method === 'HEAD' ? undefined : body);
-  } catch {
+  } catch (error) {
+    if (error.code !== 'ENOENT') {
+      console.error(error);
+      response.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' }).end(error.message);
+      return;
+    }
     response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Página no encontrada');
   }
 }).listen(port, '127.0.0.1', () => console.log(`Portfolio disponible en http://127.0.0.1:${port}/`));

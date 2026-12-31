@@ -1,9 +1,10 @@
-import { readFile, access } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { readFile, readdir, access } from 'node:fs/promises';
+import { relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { pages, projects, siteURL } from '../config/sites.mjs';
+import { renderBlog } from './blog.mjs';
 
 const root = fileURLToPath(new URL('../public/', import.meta.url));
 const css = await readFile(resolve(root, 'styles.css'), 'utf8');
@@ -70,6 +71,31 @@ for (const { path, lang, hreflang, readme } of pages) {
 }
 for (const { name, shape } of structure.slice(1)) {
   assert.equal(shape, structure[0].shape, `${name} no tiene la misma estructura que ${structure[0].name}`);
+}
+// Lo publicado tiene que salir de content/blog, y los borradores no pueden quedar en public/.
+const blog = await renderBlog();
+for (const [path, body] of blog) {
+  const file = await readFile(resolve(root, '.' + path), 'utf8').catch(() => '');
+  assert.equal(file.replaceAll('\r\n', '\n'), body, `${path}: ejecutar npm run blog`);
+}
+for (const folder of ['blog', 'en/blog']) {
+  for (const entry of await readdir(resolve(root, folder), { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile()) continue;
+    const path = '/' + relative(root, resolve(entry.parentPath, entry.name)).replaceAll('\\', '/');
+    assert.ok(blog.has(path), `${path}: sobra en public/, ejecutar npm run blog`);
+  }
+}
+// Los borradores también se revisan, para que publicar uno no traiga sorpresas.
+const drafts = await renderBlog({ drafts: true });
+for (const [path, html] of drafts) {
+  if (!path.endsWith('.html')) continue;
+  assert.equal((html.match(/<h1\b/g) || []).length, 1, `${path}: el título ya es el h1; en el texto usar ## y ###`);
+  // Sólo un borrador puede no tener imagen; de eso se ocupa blog.mjs.
+  const image = html.match(/<meta property="og:image" content="https:\/\/ezevillo\.com([^"?]+)/);
+  if (image) assets.add(image[1]);
+  for (const match of html.matchAll(/\b(?:src|href|poster)="(\/[^"#?]*)/g)) {
+    if (!drafts.has(match[1].endsWith('/') ? `${match[1]}index.html` : match[1])) assets.add(match[1]);
+  }
 }
 for (const asset of assets) await access(resolve(root, '.' + (asset.endsWith('/') ? asset + 'index.html' : asset)));
 console.log(`OK: ${pages.length} páginas, ${assets.size} assets locales, anclas, referencias ARIA, hreflang, metadatos y README del perfil.`);

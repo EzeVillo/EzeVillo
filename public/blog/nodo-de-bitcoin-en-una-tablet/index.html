@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fc">
+    <title>Un nodo de Bitcoin en una tablet de 2014 · ezevillo</title>
+    <meta name="description" content="Una LG con menos de 1 GB de RAM que valida toda la cadena. Hubo que cambiarle el sistema, sincronizar en otro lado y pelear por cada mega.">
+    <link rel="canonical" href="https://ezevillo.com/blog/nodo-de-bitcoin-en-una-tablet/">
+    <link rel="alternate" hreflang="es" href="https://ezevillo.com/blog/nodo-de-bitcoin-en-una-tablet/">
+    <link rel="alternate" hreflang="en" href="https://ezevillo.com/en/blog/bitcoin-node-on-a-tablet/">
+    <link rel="alternate" hreflang="x-default" href="https://ezevillo.com/en/blog/bitcoin-node-on-a-tablet/">
+    <link rel="alternate" type="application/rss+xml" title="Blog · Ezequiel Villordo" href="/blog/rss.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:title" content="Un nodo de Bitcoin en una tablet de 2014 · ezevillo">
+    <meta property="og:description" content="Una LG con menos de 1 GB de RAM que valida toda la cadena. Hubo que cambiarle el sistema, sincronizar en otro lado y pelear por cada mega.">
+    <meta property="og:url" content="https://ezevillo.com/blog/nodo-de-bitcoin-en-una-tablet/">
+    <meta property="og:site_name" content="ezevillo">
+    <meta property="og:image" content="https://ezevillo.com/assets/blog/nodo-bitcoin-es.png">
+    <meta property="og:image:alt" content="La tablet con el panel del nodo activo y el texto «886 MB de RAM»">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/blog.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Un nodo de Bitcoin en una tablet de 2014","description":"Una LG con menos de 1 GB de RAM que valida toda la cadena. Hubo que cambiarle el sistema, sincronizar en otro lado y pelear por cada mega.","image":"https://ezevillo.com/assets/blog/nodo-bitcoin-es.png","inLanguage":"es","url":"https://ezevillo.com/blog/nodo-de-bitcoin-en-una-tablet/","author":{"@type":"Person","name":"Ezequiel Villordo","url":"https://ezevillo.com/"}}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Ir al contenido</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="ezevillo, inicio">ezevillo<span class="brand-dot">.</span></a>
+        <nav aria-label="Navegación principal">
+          <a href="/#proyectos">Proyectos</a>
+          <a class="nav-current" href="/blog/">Blog</a>
+          <a href="/#sobre-mi">Sobre mí</a>
+          <a class="lang-switch" href="/en/blog/bitcoin-node-on-a-tablet/" hreflang="en" lang="en" aria-label="English version">EN</a>
+        </nav>
+        <a class="header-contact" href="/#contacto">Hablemos</a>
+      </div>
+    </header>
+
+    <main id="contenido" class="container">
+      <article class="post">
+        <header>
+          <a class="post-back" href="/blog/"><span aria-hidden="true">←</span> Todos los posts</a>
+          <h1>Un nodo de Bitcoin en una tablet de 2014</h1>
+          <p class="post-summary">Una LG con menos de 1 GB de RAM que valida toda la cadena. Hubo que cambiarle el sistema, sincronizar en otro lado y pelear por cada mega.</p>
+          <p class="post-meta"><span>Nodo Bitcoin</span><span>Hecho el <time datetime="2026-09-23">23 de septiembre de 2026</time></span></p>
+        </header>
+        <div class="post-body">
+<p>Tenía una LG G Pad 8.0 de 2014 sin uso y quería saber si podía correr un nodo de Bitcoin. Un nodo comprueba por su cuenta que cada bloque cumpla las reglas, sin confiar en nadie. No da plata.</p>
+<p>La tablet tiene 886 MB de RAM utilizables. La microSD, que yo creía de 64 GB, resultó ser de 32. La cadena completa ocupa cientos de gigas, así que el nodo tenía que ser <em>podado</em>: valida todo, pero sólo guarda los últimos bloques.</p>
+<p>Empecé el 19 de septiembre a la medianoche. El 21 a la noche ya tenía la cadena completa, y el 22 y el 23 se fueron en que no se cayera.</p>
+<h2>Cambiarle el sistema</h2>
+<p>Bitcoin Core no arrancaba en Android 5. Había que instalar LineageOS 14.1, y para eso primero había que <strong>volver atrás</strong>, a Android 4.4.</p>
+<p>La herramienta de LG para hacerlo es de 2014 y en Windows 11 se negaba a funcionar. Decía que faltaba un componente que estaba instalado. La causa real era absurda: buscaba en Windows una clave del tema visual que ya no existe. Con eso corregido, escribió el sistema y se colgó al cerrarse. Hubo que leer el registro para confirmar que había terminado bien.</p>
+<p>Antes de borrar nada se guardó una copia de las particiones originales. Es la parte aburrida que te salva si algo sale mal.</p>
+<h2>El Wi-Fi que no volvía</h2>
+<p>A las cuatro de la mañana el nodo ya arrancaba solo, salvo por un detalle: después de reiniciar, la tablet recordaba la red pero no se conectaba hasta que tocaras «Conectar».</p>
+<p>Era un error de esa versión de LineageOS. Un script de inicio no sirvió, porque el sistema lo bloqueaba. La solución fue una aplicación propia que hace ese toque por vos y vigila la conexión. Esa app después terminó siendo el panel.</p>
+<h2>Sincronizar en otro lado</h2>
+<p>Para confiar en el presente, un nodo tiene que revisar toda la historia desde 2009. La tablet iba por el 2,8 % cuando decidí hacerlo en la computadora y pasarlo.</p>
+<p>Se puede: los datos de Bitcoin Core son iguales en las dos. La PC tardó cerca de un día. Al principio le di 10 GB de memoria y quedó inusable, con medio giga libre, así que lo bajé a 6.</p>
+<p>Después venía copiar 19,5 GB a la microSD. Tras 84 minutos de escritura, <strong>el lector de tarjetas desapareció</strong>. Windows ya no lo reconocía, ni en otro puerto ni reiniciando.</p>
+<p>La prueba que lo aclaró fue poner la tarjeta directamente en la tablet: estaba todo. El que fallaba era el lector. Los 573 archivos se verificaron uno por uno desde la tablet, y el nodo arrancó con la cadena completa.</p>
+<h2>Android mata al nodo</h2>
+<p>El 22 a la noche estaba preparando un post para X con la foto del panel, y justo el nodo se reinició. Android había matado a Bitcoin Core por falta de memoria.</p>
+<p>Yo había ayudado: un rato antes había subido de 20 a 64 MB el límite de memoria para transacciones pendientes.</p>
+<p>A partir de ahí fue juntar megas:</p>
+<ul>
+<li><strong>La configuración.</strong> El límite volvió a 20 MB, la caché bajó de 64 a 32 y las conexiones quedaron en 12 como máximo.</li>
+<li><strong>El panel.</strong> Era una página web dentro de una app y usaba unos 60 MB. Se rehízo como pantalla nativa y quedó entre 9 y 12.</li>
+<li><strong>Los datos del panel.</strong> Cada consulta lanzaba un montón de procesos. En dos rondas de mejoras, bajó de 1,4 segundos a menos de medio.</li>
+<li><strong>Android.</strong> Se desactivaron más de 25 componentes, y después también el escritorio y el teclado. La mayoría liberó poco, porque ni siquiera estaban en memoria.</li>
+</ul>
+<p>Cada prueba era lenta. Al arrancar, Bitcoin Core vuelve a revisar los últimos seis bloques, y en esa tablet eso lleva unos 12 minutos.</p>
+<h2>La batería</h2>
+<p>Iba a quedar enchufada siempre, y una batería vieja al 100 % todo el día no es buena idea. Un programa chiquito en C corta la carga al llegar al 70 % y la vuelve a habilitar en el 50 %.</p>
+<h2>Contra los requisitos oficiales</h2>
+<p>Bitcoin.org publica <a href="https://bitcoin.org/en/bitcoin-core/features/requirements">los requisitos de Bitcoin Core</a>. Comparo con dos: el mínimo absoluto, con la configuración recortada, y el recomendado.</p>
+<div class="post-table" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>La tablet</th>
+<th>Mínimo</th>
+<th>Recomendado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RAM</td>
+<td>886 MB</td>
+<td>256 MB</td>
+<td>2 GB</td>
+</tr>
+<tr>
+<td>Disco</td>
+<td>32 GB</td>
+<td>7 GB</td>
+<td>750 GB</td>
+</tr>
+<tr>
+<td>Procesador</td>
+<td>ARM de 1,2 GHz</td>
+<td>Casi cualquier ARM</td>
+<td>ARM de más de 1 GHz</td>
+</tr>
+</tbody></table></div>
+<p>En los papeles, la tablet pasa el mínimo con margen. En la práctica, los 886 MB también son para Android, Tor y el panel, y Android ni figura entre los sistemas: piden Windows, macOS o Linux.</p>
+<p>El mínimo de disco quedó corto: mi nodo podado ocupaba 19,5 GB. Los bloques son sólo 3; casi todo el resto es la lista de monedas sin gastar, que no se puede podar. Para que ande cómodo, además, <a href="https://bitcoin.org/en/full-node#minimum-requirements">piden un disco de 100 MB/s</a>. La copia a la microSD había ido a unos 4.</p>
+<p>Para Tor no encontré un mínimo que sirva de comparación. El proyecto pide <a href="https://community.torproject.org/relay/relays-requirements/">512 MB de RAM</a>, pero para los servidores que mueven tráfico de otros, y la tablet sólo lo usa para sus propias conexiones. Tampoco encontré un requisito oficial para los dos juntos.</p>
+<h2>Cómo quedó</h2>
+<p>El nodo se conecta por Tor, arranca solo y muestra su estado en la pantalla. El 6 de octubre llevaba 12 días sin parar, con la RAM cerca del 75 %.</p>
+<p>En noviembre actualicé Bitcoin Core, y hubo que apagarle una función nueva que abría ocho hilos de lectura. De paso corregí el panel, que a veces decía «Iniciando Bitcoin Core» cuando el nodo llevaba semanas prendido: tomaba cualquier demora en responder como un arranque.</p>
+<p>Quería saber si una tablet de 2014 podía correr un nodo de Bitcoin. Puede. La historia desde 2009 la revisó la computadora, pero desde entonces cada bloque nuevo lo comprueba la tablet.</p>
+        </div>
+        <footer><nav aria-label="Enlaces del post"><a class="text-link" href="https://github.com/EzeVillo/lg-v480-bitcoin-node" target="_blank" rel="noopener noreferrer">Ver el proyecto</a></nav><a class="post-back" href="/blog/"><span aria-hidden="true">←</span> Todos los posts</a></footer>
+      </article>
+    </main>
+
+    <footer class="container site-footer"><a class="brand" href="/">ezevillo<span class="brand-dot">.</span></a><p>Siempre hay algo más para construir.</p><div><a href="/blog/rss.xml">RSS</a><a href="https://github.com/EzeVillo" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/ezevillo/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></footer>
+  </body>
+</html>

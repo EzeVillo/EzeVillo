@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fc">
+    <title>Rompí con matemática mi propia variante del truco argentino · ezevillo</title>
+    <meta name="description" content="Inventamos una variante con amigos y había jugadas demasiado buenas. Quise saber cuál era la forma correcta de jugar.">
+    <link rel="canonical" href="https://ezevillo.com/blog/truco-y-nash/">
+    <link rel="alternate" hreflang="es" href="https://ezevillo.com/blog/truco-y-nash/">
+    <link rel="alternate" hreflang="en" href="https://ezevillo.com/en/blog/truco-and-nash/">
+    <link rel="alternate" hreflang="x-default" href="https://ezevillo.com/en/blog/truco-and-nash/">
+    <link rel="alternate" type="application/rss+xml" title="Blog · Ezequiel Villordo" href="/blog/rss.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:title" content="Rompí con matemática mi propia variante del truco argentino · ezevillo">
+    <meta property="og:description" content="Inventamos una variante con amigos y había jugadas demasiado buenas. Quise saber cuál era la forma correcta de jugar.">
+    <meta property="og:url" content="https://ezevillo.com/blog/truco-y-nash/">
+    <meta property="og:site_name" content="ezevillo">
+    <meta property="og:image" content="https://ezevillo.com/assets/blog/truco-nash-es.png">
+    <meta property="og:image:alt" content="Tres cartas de truco y el resultado: 52,6 % si sos mano">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/blog.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Rompí con matemática mi propia variante del truco argentino","description":"Inventamos una variante con amigos y había jugadas demasiado buenas. Quise saber cuál era la forma correcta de jugar.","image":"https://ezevillo.com/assets/blog/truco-nash-es.png","inLanguage":"es","url":"https://ezevillo.com/blog/truco-y-nash/","author":{"@type":"Person","name":"Ezequiel Villordo","url":"https://ezevillo.com/"}}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Ir al contenido</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="ezevillo, inicio">ezevillo<span class="brand-dot">.</span></a>
+        <nav aria-label="Navegación principal">
+          <a href="/#proyectos">Proyectos</a>
+          <a class="nav-current" href="/blog/">Blog</a>
+          <a href="/#sobre-mi">Sobre mí</a>
+          <a class="lang-switch" href="/en/blog/truco-and-nash/" hreflang="en" lang="en" aria-label="English version">EN</a>
+        </nav>
+        <a class="header-contact" href="/#contacto">Hablemos</a>
+      </div>
+    </header>
+
+    <main id="contenido" class="container">
+      <article class="post">
+        <header>
+          <a class="post-back" href="/blog/"><span aria-hidden="true">←</span> Todos los posts</a>
+          <h1>Rompí con matemática mi propia variante del truco argentino</h1>
+          <p class="post-summary">Inventamos una variante con amigos y había jugadas demasiado buenas. Quise saber cuál era la forma correcta de jugar.</p>
+          <p class="post-meta"><span>Truco a 3</span><span>Hecho el <time datetime="2026-12-28">28 de diciembre de 2026</time></span></p>
+        </header>
+        <div class="post-body">
+<p>Con amigos jugamos una variante del truco argentino en la que gana el que llega a <strong>3 puntos justos</strong>. Si te pasás, perdés. Con esa sola regla cambia todo: a veces no querés ganar un envido, y a veces lo cantás para que el otro se pase.</p>
+<p>Jugando empecé a notar jugadas muy rotas. Por ejemplo, si van 2 a 2 y sos mano, podés elegir cómo definir según tus cartas. Con buen tanto cantás falta envido y lo ganás. Con poco tanto cantás envido, lo gana el otro y se pasa.</p>
+<p>Mi pregunta era si se podía encontrar la forma correcta de jugar <strong>todo</strong>. No sabía que eso ya tenía nombre: equilibrio de Nash.</p>
+<h2>Qué es un equilibrio de Nash</h2>
+<p>Es una manera de jugar a la que nadie le puede sacar ventaja a la larga, aunque sepa exactamente cómo jugás. Podés perder una partida por las cartas. Pero si se reparten quién empieza siendo mano, el otro no debería ganarte más de la mitad de las veces.</p>
+<p>No sirve probar todas las jugadas como en el ajedrez, porque no ves las cartas del rival. La respuesta suele ser una mezcla: con estas cartas, cantá truco algunas veces y callate las otras. Si hicieras siempre lo mismo, te leerían.</p>
+<p>El programa usa una técnica de los solvers de póker. Juega millones de rondas contra sí mismo y, en cada decisión, anota cuánto se arrepiente de no haber hecho otra cosa. La próxima vez hace más seguido eso de lo que más se arrepintió.</p>
+<p>Como en cada ronda alguien suma, el marcador siempre avanza. Entonces se resuelven los nueve marcadores de atrás para adelante: primero el 2 a 2, al final el 0 a 0.</p>
+<h2>El primer intento no alcanzó</h2>
+<p>La primera versión es de julio. El 2 a 2 no era problema, porque ese caso se puede calcular exacto: el mano gana el <strong>75,04 %</strong>. Los demás no terminaban de cerrar, ni con corridas de 12 horas. El límite era la memoria de mi computadora, y lo dejé ahí.</p>
+<p>Lo retomé el 27 de diciembre, con otro enfoque para la memoria.</p>
+<h2>El medidor hacía trampa</h2>
+<p>Para saber si la solución es buena, un rival la conoce entera y trata de ganarle. Cuanto menos le saca, mejor. Ese número daba mal desde julio, incluso en el 2 a 2, donde tenía la respuesta exacta.</p>
+<p>El problema era el rival: <strong>estaba viendo las cartas ocultas</strong>. Claro que ganaba. Hubo que rehacerlo para que jugara sólo con lo que se ve en la mesa.</p>
+<p>De paso, cada situación pasó de ocupar unos 250 bytes a unos 60, y las que sólo se diferenciaban en algo que ya no importa empezaron a compartir lugar.</p>
+<h2>El 2 a 0 no cerraba</h2>
+<p>Esa misma noche corrieron los nueve marcadores. Casi todos dieron bien. El 2 a 0 no.</p>
+<p>Según el solver, con 2 a 0 arriba el mano ganaba cerca del 31 %. No me cerraba, y todavía no se podía confiar en ese número: venía justo del marcador que no había terminado de cerrar.</p>
+<p>Liberé memoria para darle casi el doble. Mejoró, pero la tabla se volvió a llenar. En mi computadora no había mucha más para sumar.</p>
+<p>Entonces cambié el enfoque: usar los propios resultados para ir descartando lo que ya no servía. Eso lo destrabó. De 75 millones de situaciones guardadas en uno de los marcadores, sólo 3 millones se habían visitado veinte veces o más. El resto eran jugadas a las que nadie llega jugando bien. El programa empezó a explorar menos lo que venía dando mal y a borrar lo que nadie alcanza:</p>
+<div class="post-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>El 2 a 0</th>
+<th align="right">Memoria</th>
+<th align="right">Ventaja que le sacaba el rival</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Primera corrida</td>
+<td align="right">2,5 GB</td>
+<td align="right">0,171</td>
+</tr>
+<tr>
+<td>Con el doble de lugar</td>
+<td align="right">5 GB</td>
+<td align="right">0,111</td>
+</tr>
+<tr>
+<td>Descartando lo que no sirve</td>
+<td align="right">1 GB</td>
+<td align="right">0,058</td>
+</tr>
+</tbody></table></div>
+<p>La corrida final de los nueve marcadores tardó unos 35 minutos. El 2 a 0 bajó a 0,02 y los otros ocho, a 0,006 o menos. El 31 % del principio terminó en 32,6 %: el número estaba cerca, pero en ese momento no había cómo saberlo.</p>
+<h2>Qué dice la solución</h2>
+<p>Probabilidad de que gane el que es mano, si los dos juegan bien:</p>
+<div class="post-table" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th align="right">Pie en 0</th>
+<th align="right">Pie en 1</th>
+<th align="right">Pie en 2</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Mano en 0</strong></td>
+<td align="right">52,6 %</td>
+<td align="right">50,6 %</td>
+<td align="right">33,7 %</td>
+</tr>
+<tr>
+<td><strong>Mano en 1</strong></td>
+<td align="right">50,6 %</td>
+<td align="right">37,7 %</td>
+<td align="right">52,2 %</td>
+</tr>
+<tr>
+<td><strong>Mano en 2</strong></td>
+<td align="right">32,6 %</td>
+<td align="right">49,4 %</td>
+<td align="right">75,0 %</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Ir ganando puede ser malo.</strong> Con 2 a 0 arriba ganás el 33 % si sos mano y el 66 % si sos pie.</li>
+<li><strong>En 1 a 1 conviene ser pie.</strong></li>
+<li><strong>A veces conviene irse al mazo</strong>, incluso en la primera ronda.</li>
+</ul>
+<p>Varias de las jugadas rotas ya las había descubierto jugando. Otras no. Si voy 2 a 1 arriba y soy mano, yo casi nunca cantaba real envido. El solver lo canta casi siempre, hasta con 26.</p>
+<h2>Le gano a los bots más que él</h2>
+<p>Mi juego ya tenía una campaña contra 100 bots, y yo gano el 95 % de las partidas. Simulé lo mismo con el solver: <strong>ganó el 87,8 %</strong>.</p>
+<p>Al principio parece que algo está mal, pero tiene sentido. El solver juega para que nadie le pueda ganar, y no intenta aprovecharse de los errores de un rival en particular. Yo a esos bots ya les encontré las mañas.</p>
+<h2>Meterlo en el juego</h2>
+<p>La solución completa son 26,1 millones de situaciones en un archivo de 184 MB. Mi servidor tiene 512 MB de memoria en total, así que el juego la lee del disco en cada jugada en vez de cargarla. Tampoco entraba en GitHub, que rechaza archivos de más de 100 MB, y se descarga aparte al publicar.</p>
+<p>Ahora cada bot consulta al solver en una parte de sus decisiones. El puesto 100 de la campaña juega como antes y el 1 juega como el solver. Si querés enfrentarlo, es «El Nash de Espadas». Está publicado desde el 29 de diciembre.</p>
+<h2>La letra chica</h2>
+<p>Es una aproximación. El rival que usé para medir es bueno, pero uno mejor podría encontrarle algo más. Sólo el 2 a 2 está resuelto de forma exacta.</p>
+        </div>
+        <footer><nav aria-label="Enlaces del post"><a class="text-link" href="https://truco.ezevillo.com/" target="_blank" rel="noopener noreferrer">Ver el proyecto</a></nav><a class="post-back" href="/blog/"><span aria-hidden="true">←</span> Todos los posts</a></footer>
+      </article>
+    </main>
+
+    <footer class="container site-footer"><a class="brand" href="/">ezevillo<span class="brand-dot">.</span></a><p>Siempre hay algo más para construir.</p><div><a href="/blog/rss.xml">RSS</a><a href="https://github.com/EzeVillo" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/ezevillo/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></footer>
+  </body>
+</html>

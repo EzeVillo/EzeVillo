@@ -1,0 +1,62 @@
+.nav-current{color:var(--blue)}
+
+.blog-intro{padding-block:72px 44px}
+.blog-intro h1{font-size:clamp(2.7rem,5vw,4.5rem)}
+.post-list{list-style:none;margin:0;padding:0 0 96px}
+.post-item{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:center;padding-block:34px;border-top:1px solid var(--line)}
+.post-item h2{font-size:clamp(1.55rem,2.4vw,2.1rem);line-height:1.2;margin-block:10px 12px;text-wrap:balance}
+.post-item h2 a::after{content:'';position:absolute;inset:0}
+.post-item:hover h2{color:var(--blue)}
+.post-item h2 a:focus-visible{outline:none}
+.post-item:focus-within:has(:focus-visible){outline:3px solid var(--blue);outline-offset:4px}
+.post-item p:last-child{max-width:600px;color:var(--muted)}
+.post-cover{width:100%;aspect-ratio:1200/630;object-fit:cover;border-radius:12px}
+.post-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-family:var(--mono);font-size:.8125rem;color:var(--muted)}
+.post-empty{padding-block:34px 110px;border-top:1px solid var(--line);color:var(--muted)}
+
+.post{max-width:720px;margin-inline:auto;padding-block:52px 88px}
+.post-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:.875rem;font-weight:600;color:var(--muted)}
+.post-back:hover{color:var(--blue)}
+.post>header h1{margin-top:22px;font-size:clamp(2.3rem,5vw,3.6rem);line-height:1.08;letter-spacing:-.05em;text-wrap:balance}
+.post-summary{margin-block:20px 22px;font-size:1.2rem;line-height:1.6;color:var(--muted)}
+.post>header{padding-bottom:28px;border-bottom:1px solid var(--line)}
+.post-body{padding-top:12px;font-size:1.0625rem;line-height:1.8}
+.post-body>*{margin-block:24px 0}
+.post-body h2{margin-top:54px;font-size:1.85rem}
+.post-body h3{margin-top:38px;font-size:1.35rem;letter-spacing:-.03em}
+.post-body h2+*,.post-body h3+*{margin-top:14px}
+.post-body a{color:var(--blue);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#b5c3f3}
+.post-body a:hover{text-decoration-color:currentColor}
+.post-body li{margin-top:8px}
+.post-body ul,.post-body ol{padding-left:24px}
+.post-body li::marker{color:var(--blue)}
+.post-body blockquote{margin-inline:0;padding:4px 0 4px 24px;border-left:3px solid var(--blue);font-family:var(--display);font-size:1.35rem;line-height:1.5;letter-spacing:-.02em}
+.post-body blockquote p{margin:0}
+.post-body code{font-family:var(--mono);font-size:.9em;padding:2px 6px;border-radius:5px;background:var(--blue-light);overflow-wrap:anywhere}
+.post-body pre{overflow-x:auto;scrollbar-color:#53698f transparent;padding:22px 24px;border-radius:12px;background:var(--ink);color:#e6ecff;font-size:.9375rem;line-height:1.65}
+.post-body pre code{padding:0;background:none;overflow-wrap:normal}
+.post-body img,.post-body video{display:block;width:100%;height:auto;border-radius:12px}
+.post-body figcaption{margin-top:12px;font-size:.875rem;color:var(--muted)}
+.post-body hr{margin-block:44px 0;border:0;border-top:1px solid var(--line)}
+.post-table{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+.post-table table{width:100%;border-collapse:collapse;font-size:.9375rem;font-variant-numeric:tabular-nums}
+.post-table th,.post-table td{padding:12px 20px;text-align:left;white-space:nowrap}
+.post-table [align=right]{text-align:right}
+.post-table th{font-weight:600;color:var(--muted)}
+.post-table td{border-top:1px solid var(--line)}
+.post>footer{display:grid;gap:18px;margin-top:56px;padding-top:26px;border-top:1px solid var(--line)}
+.post>footer nav{gap:12px 28px}
+.post>footer nav a{color:var(--blue);min-height:44px}
+
+@media(max-width:800px){.post-item{grid-template-columns:minmax(0,1fr) 220px;gap:28px}}
+@media(max-width:620px){
+  .blog-intro{padding-block:40px 28px}
+  .post-list{padding-bottom:56px}
+  .post-item{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:28px}
+  .post-cover{order:-1}
+  .post{padding-block:24px 56px}
+  .post-body{font-size:1rem}
+  .post-body h2{margin-top:44px;font-size:1.6rem}
+  .post-body blockquote{padding-left:18px;font-size:1.2rem}
+  .post-table th,.post-table td{padding-inline:14px}
+}

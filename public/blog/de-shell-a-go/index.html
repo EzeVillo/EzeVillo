@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fc">
+    <title>Migré 50.000 líneas de shell a Go · ezevillo</title>
+    <meta name="description" content="Ocho días de trabajo para la CLI y una noche y una mañana para los tests. Qué se rompió en el camino y cómo evité que cambiara el comportamiento.">
+    <link rel="canonical" href="https://ezevillo.com/blog/de-shell-a-go/">
+    <link rel="alternate" hreflang="es" href="https://ezevillo.com/blog/de-shell-a-go/">
+    <link rel="alternate" hreflang="en" href="https://ezevillo.com/en/blog/from-shell-to-go/">
+    <link rel="alternate" hreflang="x-default" href="https://ezevillo.com/en/blog/from-shell-to-go/">
+    <link rel="alternate" type="application/rss+xml" title="Blog · Ezequiel Villordo" href="/blog/rss.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:title" content="Migré 50.000 líneas de shell a Go · ezevillo">
+    <meta property="og:description" content="Ocho días de trabajo para la CLI y una noche y una mañana para los tests. Qué se rompió en el camino y cómo evité que cambiara el comportamiento.">
+    <meta property="og:url" content="https://ezevillo.com/blog/de-shell-a-go/">
+    <meta property="og:site_name" content="ezevillo">
+    <meta property="og:image" content="https://ezevillo.com/assets/blog/shell-a-go-es.png">
+    <meta property="og:image:alt" content="Abrir una review: 11,7 segundos en shell y 1,9 en Go">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/blog.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Migré 50.000 líneas de shell a Go","description":"Ocho días de trabajo para la CLI y una noche y una mañana para los tests. Qué se rompió en el camino y cómo evité que cambiara el comportamiento.","image":"https://ezevillo.com/assets/blog/shell-a-go-es.png","inLanguage":"es","url":"https://ezevillo.com/blog/de-shell-a-go/","author":{"@type":"Person","name":"Ezequiel Villordo","url":"https://ezevillo.com/"}}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Ir al contenido</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="ezevillo, inicio">ezevillo<span class="brand-dot">.</span></a>
+        <nav aria-label="Navegación principal">
+          <a href="/#proyectos">Proyectos</a>
+          <a class="nav-current" href="/blog/">Blog</a>
+          <a href="/#sobre-mi">Sobre mí</a>
+          <a class="lang-switch" href="/en/blog/from-shell-to-go/" hreflang="en" lang="en" aria-label="English version">EN</a>
+        </nav>
+        <a class="header-contact" href="/#contacto">Hablemos</a>
+      </div>
+    </header>
+
+    <main id="contenido" class="container">
+      <article class="post">
+        <header>
+          <a class="post-back" href="/blog/"><span aria-hidden="true">←</span> Todos los posts</a>
+          <h1>Migré 50.000 líneas de shell a Go</h1>
+          <p class="post-summary">Ocho días de trabajo para la CLI y una noche y una mañana para los tests. Qué se rompió en el camino y cómo evité que cambiara el comportamiento.</p>
+          <p class="post-meta"><span>Git Review</span><span>Hecho el <time datetime="2026-12-30">30 de diciembre de 2026</time></span></p>
+        </header>
+        <div class="post-body">
+<p>Git Review es mi herramienta para revisar pull requests desde la terminal o el IDE. La parte central, la que habla con Git, eran 16.700 líneas de shell. En Windows, abrir una review tardaba casi 12 segundos.</p>
+<p>El 6 de diciembre apareció el caso que me hizo tomarlo en serio. Una comprobación de seguridad, de las que corren antes de tocar nada, tardaba <strong>2 minutos y 21 segundos</strong> en mi propio repositorio. Recorría 6.239 carpetas y lanzaba un proceso por cada una.</p>
+<h2>Por qué estaba en shell</h2>
+<p>Porque no empezó como un programa. El 19 de junio eran <strong>tres alias de Git</strong>: uno para empezar una review, otro para terminarla y otro para limpiar.</p>
+<p>La idea era ver todo el pull request junto, como si fueran cambios míos sin commitear. Así podía leerlo en mi editor, correrlo y corregir ahí mismo. Al terminar, esas correcciones pasaban a una rama aparte.</p>
+<p>Un alias de Git que hace más de una cosa se escribe en shell, y para eso alcanzaba: eran unos pocos comandos de Git, uno detrás de otro. No había nada que compilar y se instalaba con un script.</p>
+<p>A los 21 minutos los alias ya eran tres scripts, con 351 líneas. Después vinieron revisar commit por commit, volver a mirar sólo lo nuevo, los comentarios y las extensiones para los IDE, que por debajo llaman a la misma herramienta:</p>
+<div class="post-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Fecha</th>
+<th align="right">Líneas de shell</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>19 de junio</td>
+<td align="right">351</td>
+</tr>
+<tr>
+<td>27 de junio</td>
+<td align="right">2.553</td>
+</tr>
+<tr>
+<td>30 de agosto</td>
+<td align="right">8.313</td>
+</tr>
+<tr>
+<td>10 de noviembre</td>
+<td align="right">12.061</td>
+</tr>
+<tr>
+<td>6 de diciembre</td>
+<td align="right">16.739</td>
+</tr>
+</tbody></table></div>
+<p>Nunca hubo un momento en el que elegí shell para un programa de 16.000 líneas. Cada paso era agregar un poco más a algo que funcionaba. En noviembre ya había descartado cambiar de lenguaje, porque no tenía una medición que lo justificara.</p>
+<h2>Por qué era lento</h2>
+<p>El shell abre un proceso para casi todo: cortar un texto, leer una línea, preguntarle algo a Git. En Linux eso es barato. En Windows, hasta una subshell vacía costaba unos 16 milisegundos, y cada operación de la herramienta lanzaba entre 54 y 81 procesos de Git, sin contar los demás.</p>
+<p>Ya había probado algo más chico. En noviembre, un programa auxiliar en C se hizo cargo de una parte del trabajo y guardar mejoró apenas un 12,6 %. La coordinación seguía en shell, y ahí se iba el tiempo.</p>
+<p>También miré Rust. Como lo caro era crear procesos, la diferencia de rendimiento con Go iba a ser mínima, y yo ya publicaba binarios en Go para la interfaz de terminal. Elegí Go.</p>
+<h2>Cuánto tiempo fue de verdad</h2>
+<p>El primer commit es del 7 de diciembre y la versión en Go salió el 20. En el medio hubo seis días sin un solo commit de la migración, así que fueron <strong>ocho días con trabajo</strong>:</p>
+<div class="post-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Día</th>
+<th>Qué pasó</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>7</td>
+<td>Primer prototipo</td>
+</tr>
+<tr>
+<td>8 al 10</td>
+<td>El grueso de los comandos</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Más comandos</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Vuelvo a arrancar después de cinco días</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Decido dejar sólo Go y se borra el shell</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Se corrigen las últimas fallas y se publica</td>
+</tr>
+</tbody></table></div>
+<p>Los tests vinieron después, entre la noche del 29 y la mañana del 30: otras 33.400 líneas de shell que se fueron, reemplazadas por unas 21.400 en Go.</p>
+<h2>Qué modelos usé</h2>
+<ul>
+<li><strong>Opus 5.5</strong>, orquestador, con razonamiento alto.</li>
+<li><strong>Grok 4.7</strong>, implementador de buena parte del código. Fue variando entre razonamiento alto y extra alto, y entre la velocidad normal y la rápida.</li>
+<li><strong>Opus 5.6</strong>, para pasar los tests, con razonamiento alto.</li>
+</ul>
+<h2>Migrar sin apagar nada</h2>
+<p>Lo primero que hice fue un programa en Go que resolvía los casos que conocía y, ante cualquier cosa rara, le pasaba el pedido al shell de siempre. La condición era decidirlo <strong>antes de escribir nada</strong>. Si Go ya había movido la review al commit siguiente y después llamaba al shell, la movía dos veces.</p>
+<p>Para saber si los dos hacían lo mismo, cada caso corría con el shell y con Go en repositorios iguales. Se comparaba todo lo que quedaba: la salida, los errores, el código de salida, la configuración de Git, las ramas y los archivos. En Windows y en Linux.</p>
+<p>Eso permitió ir comando por comando, con la herramienta funcionando todo el tiempo.</p>
+<h2>Lo que se rompió</h2>
+<p><strong>Los argumentos cambiaban solos.</strong> Cuando Go lanzaba el shell de Git para Windows, éste reinterpretaba lo que recibía. <code>origin/x@{0}</code> llegaba como <code>origin/x@0</code>, y un <code>*</code> llegaba convertido en la lista de archivos de la carpeta. Las comparaciones no lo habían visto porque ningún caso usaba esos caracteres.</p>
+<p><strong><code>010</code> no siempre es diez.</strong> En un lugar se leía en base ocho y en otro en base diez.</p>
+<p><strong>Se perdieron los colores.</strong> El resumen de cambios salía sin colores y con otro ancho, porque Git detecta si le escribe a una terminal o a otro programa. Comparar los textos no alcanzaba para darse cuenta: había que mirarlo.</p>
+<p><strong>Los tests que simulaban fallas dejaron de simularlas.</strong> Muchos ponían un <code>mv</code> o un <code>git</code> falso para ver qué pasaba si algo salía mal. Go mueve los archivos por su cuenta, sin llamar a <code>mv</code>, y en Windows ni siquiera veía ese <code>git</code> falso. Eran justo los tests que cuidan que no pierdas un comentario, así que hubo que darles otra forma de provocar la falla.</p>
+<p><strong>Mantener los dos era cada vez más raro.</strong> Llegó a haber unos 470 motivos distintos por los que Go podía volver al shell. El 19 decidí terminar con eso: o lo hacía Go, o dejaba de existir. Esa noche se borraron 31.570 líneas de una vez.</p>
+<h2>El resultado</h2>
+<p>Un cambio de 50 archivos y 13 commits, en Windows. Cada número es la mediana de siete corridas:</p>
+<div class="post-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Comando</th>
+<th align="right">Shell</th>
+<th align="right">Go</th>
+<th align="right">Mejora</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>start</code></td>
+<td align="right">11,7 s</td>
+<td align="right">1,9 s</td>
+<td align="right">6,2×</td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td align="right">1,4 s</td>
+<td align="right">0,2 s</td>
+<td align="right">7,0×</td>
+</tr>
+<tr>
+<td><code>save</code></td>
+<td align="right">7,4 s</td>
+<td align="right">2,8 s</td>
+<td align="right">2,7×</td>
+</tr>
+<tr>
+<td><code>continue</code></td>
+<td align="right">7,1 s</td>
+<td align="right">1,4 s</td>
+<td align="right">5,1×</td>
+</tr>
+<tr>
+<td><code>finish</code></td>
+<td align="right">7,1 s</td>
+<td align="right">1,5 s</td>
+<td align="right">4,6×</td>
+</tr>
+</tbody></table></div>
+<h2>Los tests también eran shell</h2>
+<p>Con la herramienta ya publicada me quedaba una duda: si los tests seguían siendo igual de buenos. Una migración así puede pasar todos los tests y haber perdido algo que nadie probaba.</p>
+<p>Lo que más sirvió fue hacer fallar cada llamada a Git, una por vez, en los comandos que escriben. Ahí aparecieron errores reales. Uno de los tests, además, venía tapando una review trabada: después de la falla limpiaba todo a mano, cosa que un usuario no iba a hacer.</p>
+<h2>El tamaño</h2>
+<p>Entre la herramienta y sus tests fueron unas 50.000 líneas de shell. El repositorio entero, con las extensiones para los IDE, rondaba las 160.000.</p>
+        </div>
+        <footer><nav aria-label="Enlaces del post"><a class="text-link" href="https://git-review.ezevillo.com/" target="_blank" rel="noopener noreferrer">Ver el proyecto</a></nav><a class="post-back" href="/blog/"><span aria-hidden="true">←</span> Todos los posts</a></footer>
+      </article>
+    </main>
+
+    <footer class="container site-footer"><a class="brand" href="/">ezevillo<span class="brand-dot">.</span></a><p>Siempre hay algo más para construir.</p><div><a href="/blog/rss.xml">RSS</a><a href="https://github.com/EzeVillo" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/ezevillo/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></footer>
+  </body>
+</html>

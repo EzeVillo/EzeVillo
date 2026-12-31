@@ -23,6 +23,25 @@ The site is bilingual: Spanish at `/` (`public/index.html`) and English at
 verifies that they keep the same sections, projects and images, and that their
 `hreflang` links, canonical URLs and the sitemap match `config/sites.mjs`.
 
+## Blog
+
+The blog lives at `/blog/` and `/en/blog/`. Each post is a folder in `content/blog/` with
+`es.md`, `en.md` or both; if one language is missing, the post only appears in the other.
+Each file starts with `title`, `slug`, `date`, `topic`, `summary`, `image` and `imageAlt`, and optionally `project`, `linkedin` and `x` for the links at the end.
+
+With `draft: true`, the post shows up in `npm run dev` but is not published. To publish it,
+remove that line and run `npm run blog`, which rebuilds `public/blog/`, `public/en/blog/`
+and the sitemap. Those folders are not edited by hand. It needs `npm install`.
+
+`date` is when the project was made and is shown as “Made on…”. A draft can still lack an
+`image`.
+
+The image is a 1200 × 630 PNG or JPG in `public/assets/blog/`; it shows in the list and as
+the preview on LinkedIn and X. Editable sources are in `design/blog/` and are exported by
+capturing their HTML at that size.
+
+## Social cards and profile
+
 The social cards are `public/assets/og-portfolio.png` and
 `public/assets/og-portfolio-en.png` (1200 × 630), with editable sources in
 `design/og.html` and `design/og-en.html`. To regenerate a PNG, capture its HTML at
