@@ -19,7 +19,7 @@ redirigen a su equivalente mediante `public/_redirects`. Los enlaces de los
 proyectos se verifican contra `config/sites.mjs`.
 
 El sitio es bilingüe: español en `/` (`public/index.html`) e inglés en `/en/`
-(`public/en/index.html`). Las dos páginas se editan a mano. `npm run check`
+(`public/en/index.html`). Las dos páginas se editan a mano, salvo la sección Blog. `npm run check`
 verifica que mantengan las mismas secciones, proyectos e imágenes, y que sus
 `hreflang`, URLs canónicas y el sitemap coincidan con `config/sites.mjs`.
 
@@ -31,7 +31,12 @@ de cada archivo van `title`, `slug`, `date`, `topic`, `summary`, `image` e `imag
 
 Con `draft: true`, el post se ve en `npm run dev` pero no se publica. Para publicarlo,
 quitar esa línea y ejecutar `npm run blog`, que rehace `public/blog/`,
-`public/en/blog/` y el sitemap. Esas carpetas no se editan a mano. Requiere `npm install`.
+`public/en/blog/`, el sitemap y la sección Blog de las dos portadas, con los tres últimos
+posts. Esas carpetas y lo que está entre las marcas `blog:inicio` y `blog:fin` de las
+portadas no se editan a mano. Requiere `npm install`.
+
+La tarjeta de contacto del final de cada página del blog sale de la portada de su idioma: si
+cambia allá, volver a ejecutar `npm run blog`.
 
 `date` es la fecha en que se hizo el proyecto y se muestra como «Hecho el…». Un borrador puede
 no tener `image` todavía.

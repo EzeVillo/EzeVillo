@@ -1,4 +1,7 @@
-.nav-current{color:var(--blue)}
+.blog-path{margin-right:auto;gap:11px;font-family:var(--display);font-size:1.6rem;font-weight:500;letter-spacing:-.05em}
+.blog-path .brand{color:var(--ink)}
+.blog-path>span{color:#b4c0d3}
+@media(max-width:800px){.blog-path{font-size:1.4rem}}
 
 .blog-intro{padding-block:72px 44px}
 .blog-intro h1{font-size:clamp(2.7rem,5vw,4.5rem)}
@@ -10,8 +13,6 @@
 .post-item h2 a:focus-visible{outline:none}
 .post-item:focus-within:has(:focus-visible){outline:3px solid var(--blue);outline-offset:4px}
 .post-item p:last-child{max-width:600px;color:var(--muted)}
-.post-cover{width:100%;aspect-ratio:1200/630;object-fit:cover;border-radius:12px}
-.post-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-family:var(--mono);font-size:.8125rem;color:var(--muted)}
 .post-empty{padding-block:34px 110px;border-top:1px solid var(--line);color:var(--muted)}
 
 .post{max-width:720px;margin-inline:auto;padding-block:52px 88px}

@@ -10,18 +10,18 @@ const publicDir = new URL('../public/', import.meta.url);
 const text = {
   es: {
     home: '/', blog: '/blog/', lang: 'es-AR', locale: 'es_AR', content: 'contenido', skip: 'Ir al contenido', nav: 'Navegación principal', brand: 'ezevillo, inicio',
-    projects: ['/#proyectos', 'Proyectos'], about: ['/#sobre-mi', 'Sobre mí'], contact: ['/#contacto', 'Hablemos'], switchLabel: 'English version',
+    switchLabel: 'English version',
     title: 'Blog · Ezequiel Villordo', heading: 'Blog',
     description: 'Posts y proyectos de Ezequiel Villordo.',
-    empty: 'Todavía no hay posts publicados.', done: 'Hecho el', back: 'Todos los posts', project: 'Ver el proyecto', linkedin: 'Comentar en LinkedIn', x: 'Comentar en X', more: 'Enlaces del post',
+    empty: 'Todavía no hay posts publicados.', done: 'Hecho el', back: 'Todos los posts', all: 'Ver todos los posts', project: 'Ver el proyecto', linkedin: 'Comentar en LinkedIn', x: 'Comentar en X', more: 'Enlaces del post',
     footer: 'Siempre hay algo más para construir.',
   },
   en: {
     home: '/en/', blog: '/en/blog/', lang: 'en', locale: 'en_US', content: 'content', skip: 'Skip to content', nav: 'Main navigation', brand: 'ezevillo, home',
-    projects: ['/en/#projects', 'Projects'], about: ['/en/#about', 'About me'], contact: ['/en/#contact', "Let's talk"], switchLabel: 'Versión en español',
+    switchLabel: 'Versión en español',
     title: 'Blog · Ezequiel Villordo', heading: 'Blog',
     description: 'Posts and projects by Ezequiel Villordo.',
-    empty: 'No posts published yet.', done: 'Made on', back: 'All posts', project: 'See the project', linkedin: 'Comment on LinkedIn', x: 'Comment on X', more: 'Post links',
+    empty: 'No posts published yet.', done: 'Made on', back: 'All posts', all: 'See all posts', project: 'See the project', linkedin: 'Comment on LinkedIn', x: 'Comment on X', more: 'Post links',
     footer: "There's always something else to build.",
   },
 };
@@ -65,7 +65,8 @@ async function load(drafts) {
   return posts;
 }
 
-function layout({ lang, path, alternate, title, description, type, image, imageAlt, jsonLd, main }) {
+// El blog no repite Proyectos ni Sobre mí en el menú: desde acá, esos enlaces sacarían al lector de la página.
+function layout({ lang, home, path, alternate, title, description, type, image, imageAlt, jsonLd, main }) {
   const t = text[lang];
   const alternates = alternate ? { [lang]: path, [other[lang]]: alternate } : {};
   const links = alternate ? [...langs.map(code => [code, alternates[code]]), ['x-default', alternates.en]].map(([code, href]) => `\n    <link rel="alternate" hreflang="${code}" href="${siteURL}${href}">`).join('') : '';
@@ -96,20 +97,21 @@ function layout({ lang, path, alternate, title, description, type, image, imageA
     <a class="skip-link" href="#${t.content}">${t.skip}</a>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="${t.home}" aria-label="${t.brand}">ezevillo<span class="brand-dot">.</span></a>
-        <nav aria-label="${t.nav}">
-          <a href="${t.projects[0]}">${t.projects[1]}</a>
-          <a class="nav-current" href="${t.blog}"${path === t.blog ? ' aria-current="page"' : ''}>Blog</a>
-          <a href="${t.about[0]}">${t.about[1]}</a>
-          <a class="lang-switch" href="${alternate ?? text[other[lang]].blog}" hreflang="${other[lang]}" lang="${other[lang]}" aria-label="${t.switchLabel}">${other[lang].toUpperCase()}</a>
+        <nav class="blog-path" aria-label="${t.nav}">
+          <a class="brand" href="${t.home}" aria-label="${t.brand}">ezevillo<span class="brand-dot">.</span></a>
+          <span aria-hidden="true">/</span>
+          <a href="${t.blog}"${path === t.blog ? ' aria-current="page"' : ''}>${t.heading}</a>
         </nav>
-        <a class="header-contact" href="${t.contact[0]}">${t.contact[1]}</a>
+        <a class="lang-switch" href="${alternate ?? text[other[lang]].blog}" hreflang="${other[lang]}" lang="${other[lang]}" aria-label="${t.switchLabel}">${other[lang].toUpperCase()}</a>
+        ${home.contactLink}
       </div>
     </header>
 
     <main id="${t.content}" class="container">
 ${main}
     </main>
+
+    ${home.contact}
 
     <footer class="container site-footer"><a class="brand" href="${t.home}">ezevillo<span class="brand-dot">.</span></a><p>${t.footer}</p><div><a href="${t.blog}rss.xml">RSS</a><a href="https://github.com/EzeVillo" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/ezevillo/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></footer>
   </body>
@@ -120,7 +122,7 @@ ${main}
 const formatDate = (date, lang) => new Intl.DateTimeFormat(text[lang].lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date));
 const meta = (post, lang) => `<p class="post-meta"><span>${escape(post.topic)}</span><span>${text[lang].done} <time datetime="${post.date}">${formatDate(post.date, lang)}</time></span></p>`;
 
-function listPage(lang, posts, image) {
+function listPage(lang, posts, home) {
   const t = text[lang];
   const items = posts.map(({ [lang]: post }) => `        <li class="post-item">
           <div>
@@ -131,7 +133,7 @@ function listPage(lang, posts, image) {
           ${post.image ? `<img class="post-cover" src="${post.image}" width="1200" height="630" alt="">` : ''}
         </li>`).join('\n');
   return layout({
-    lang, path: t.blog, alternate: text[other[lang]].blog, title: t.title, description: t.description, type: 'website', image,
+    lang, home, path: t.blog, alternate: text[other[lang]].blog, title: t.title, description: t.description, type: 'website', image: home.image,
     jsonLd: { '@context': 'https://schema.org', '@type': 'Blog', name: t.title, url: siteURL + t.blog, inLanguage: lang },
     main: `      <div class="blog-intro">
         <h1>${t.heading}</h1>
@@ -140,14 +142,14 @@ ${items ? `      <ol class="post-list" role="list">\n${items}\n      </ol>` : ` 
   });
 }
 
-function postPage(lang, versions) {
+function postPage(lang, versions, home) {
   const t = text[lang];
   const post = versions[lang];
   const links = [post.project && external(post.project, t.project), post.linkedin && external(post.linkedin, t.linkedin), post.x && external(post.x, t.x)].filter(Boolean).join('');
   // Las tablas anchas se desplazan dentro de su recuadro, sin mover la página.
   const body = marked.parse(post.body).replaceAll('<table>', '<div class="post-table" tabindex="0"><table>').replaceAll('</table>', '</table></div>').replaceAll('<pre>', '<pre tabindex="0">');
   return layout({
-    lang, path: post.path, alternate: versions[other[lang]]?.path, title: `${post.title} · ezevillo`, description: post.summary, type: 'article', image: post.image && siteURL + post.image, imageAlt: post.imageAlt,
+    lang, home, path: post.path, alternate: versions[other[lang]]?.path, title: `${post.title} · ezevillo`, description: post.summary, type: 'article', image: post.image && siteURL + post.image, imageAlt: post.imageAlt,
     jsonLd: { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.summary, image: post.image && siteURL + post.image, inLanguage: lang, url: siteURL + post.path, author: { '@type': 'Person', name: 'Ezequiel Villordo', url: `${siteURL}/` } },
     main: `      <article class="post">
         <header>
@@ -196,20 +198,66 @@ function sitemap(groups) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('')}</urlset>\n`;
 }
 
+// El blog repite la tarjeta de contacto de la portada y el enlace que baja hasta ella: se editan sólo allá.
+function homeParts(html, lang) {
+  const find = (pattern, name) => {
+    const match = html.match(pattern);
+    if (!match) throw new Error(`${text[lang].home}index.html: no se encontró ${name}`);
+    return match.at(-1);
+  };
+  return {
+    image: find(/<meta property="og:image" content="([^"]+)">/, 'og:image'),
+    contactLink: find(/<a class="header-contact" href="#[^"]+">[^<]*<\/a>/, 'el enlace de contacto'),
+    contact: find(/<section class="contact-section[\s\S]*?<\/section>/, 'la tarjeta de contacto'),
+  };
+}
+
+const byDate = (posts, lang) => posts.filter(post => post[lang]).sort((a, b) => b[lang].date.localeCompare(a[lang].date));
+
+const homeBlock = /(<!-- blog:inicio[^>]*-->\n)[\s\S]*?( *<!-- blog:fin -->)/;
+const homePosts = 3;
+
+function homeSection(lang, posts) {
+  const t = text[lang];
+  const items = posts.slice(0, homePosts).map(({ [lang]: post }) => `          <li class="post-card">
+            ${post.image ? `<img class="post-cover" src="${post.image}" width="1200" height="630" alt="" loading="lazy">` : ''}
+            ${meta(post, lang)}
+            <h3><a href="${post.path}">${escape(post.title)}</a></h3>
+          </li>`).join('\n');
+  return `      <section class="blog-section container" id="blog" aria-labelledby="blog-title">
+        <div class="section-heading"><h2 id="blog-title">${t.heading}</h2><a class="text-link" href="${t.blog}">${t.all}</a></div>
+${items ? `        <ol class="post-cards" role="list">\n${items}\n        </ol>` : `        <p>${t.empty}</p>`}
+      </section>
+`;
+}
+
+// Devuelve las portadas con los últimos posts entre las marcas «blog:inicio» y «blog:fin». El resto se edita a mano.
+export async function renderHomes({ drafts = false } = {}) {
+  const posts = await load(drafts);
+  const files = new Map();
+  for (const lang of langs) {
+    const path = `${text[lang].home}index.html`;
+    const html = (await readFile(new URL(`.${path}`, publicDir), 'utf8')).replaceAll('\r\n', '\n');
+    if (!homeBlock.test(html)) throw new Error(`${path}: faltan las marcas «blog:inicio» y «blog:fin»`);
+    files.set(path, html.replace(homeBlock, (_, start, end) => start + homeSection(lang, byDate(posts, lang)) + end));
+  }
+  return files;
+}
+
 // Devuelve los archivos del blog por su ruta pública. Los borradores sólo entran con `drafts`.
 export async function renderBlog({ drafts = false } = {}) {
   const posts = await load(drafts);
   const files = new Map();
   for (const lang of langs) {
-    const home = await readFile(new URL(`.${text[lang].home}index.html`, publicDir), 'utf8');
-    const image = home.match(/<meta property="og:image" content="([^"]+)">/)[1];
-    const own = posts.filter(post => post[lang]).sort((a, b) => b[lang].date.localeCompare(a[lang].date));
-    files.set(`${text[lang].blog}index.html`, listPage(lang, own, image));
+    const html = await readFile(new URL(`.${text[lang].home}index.html`, publicDir), 'utf8');
+    const home = homeParts(html.replaceAll('\r\n', '\n'), lang);
+    const own = byDate(posts, lang);
+    files.set(`${text[lang].blog}index.html`, listPage(lang, own, home));
     files.set(`${text[lang].blog}rss.xml`, rss(lang, own));
     for (const post of own) {
       const path = `${post[lang].path}index.html`;
       if (files.has(path)) throw new Error(`Dos posts usan la misma dirección: ${post[lang].path}`);
-      files.set(path, postPage(lang, post));
+      files.set(path, postPage(lang, post, home));
     }
   }
   files.set('/sitemap.xml', sitemap([
@@ -222,9 +270,10 @@ export async function renderBlog({ drafts = false } = {}) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const files = await renderBlog();
+  const homes = await renderHomes();
   // Estas dos carpetas son sólo salida: se rehacen enteras para que no queden posts retirados.
   for (const lang of langs) await rm(new URL(`.${text[lang].blog}`, publicDir), { recursive: true, force: true });
-  for (const [path, body] of files) {
+  for (const [path, body] of [...files, ...homes]) {
     const file = fileURLToPath(new URL(`.${path}`, publicDir));
     await mkdir(dirname(file), { recursive: true });
     await writeFile(file, body);

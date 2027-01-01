@@ -19,7 +19,7 @@ equivalent through `public/_redirects`. Project links are checked against
 `config/sites.mjs`.
 
 The site is bilingual: Spanish at `/` (`public/index.html`) and English at
-`/en/` (`public/en/index.html`). Both pages are edited by hand. `npm run check`
+`/en/` (`public/en/index.html`). Both pages are edited by hand, except for the Blog section. `npm run check`
 verifies that they keep the same sections, projects and images, and that their
 `hreflang` links, canonical URLs and the sitemap match `config/sites.mjs`.
 
@@ -30,8 +30,13 @@ The blog lives at `/blog/` and `/en/blog/`. Each post is a folder in `content/bl
 Each file starts with `title`, `slug`, `date`, `topic`, `summary`, `image` and `imageAlt`, and optionally `project`, `linkedin` and `x` for the links at the end.
 
 With `draft: true`, the post shows up in `npm run dev` but is not published. To publish it,
-remove that line and run `npm run blog`, which rebuilds `public/blog/`, `public/en/blog/`
-and the sitemap. Those folders are not edited by hand. It needs `npm install`.
+remove that line and run `npm run blog`, which rebuilds `public/blog/`, `public/en/blog/`,
+the sitemap and the Blog section of both home pages, with the three latest posts. Those
+folders and whatever sits between the `blog:inicio` and `blog:fin` markers on the home
+pages are not edited by hand. It needs `npm install`.
+
+The contact card at the end of every blog page comes from the home page in its language: if it
+changes there, run `npm run blog` again.
 
 `date` is when the project was made and is shown as “Made on…”. A draft can still lack an
 `image`.

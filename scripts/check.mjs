@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { pages, projects, siteURL } from '../config/sites.mjs';
-import { renderBlog } from './blog.mjs';
+import { renderBlog, renderHomes } from './blog.mjs';
 
 const root = fileURLToPath(new URL('../public/', import.meta.url));
 const css = await readFile(resolve(root, 'styles.css'), 'utf8');
@@ -63,9 +63,10 @@ for (const { path, lang, hreflang, readme } of pages) {
   assert.deepEqual(projectSites(readmeText), projectSites(html), `${readme} no enlaza a los mismos sitios que ${name}`);
   for (const match of readmeText.matchAll(/\b(?:src|href)="(?!https?:|#)([^"]+)"/g)) await access(resolve(repoRoot, match[1]));
   // Las versiones tienen que mostrar lo mismo: mismas imágenes, videos, proyectos y secciones.
+  // La sección del blog se genera, y sus posts pueden variar si alguno sale en un solo idioma.
   structure.push({
     name,
-    shape: [...html.matchAll(/<(article|section|img|video|figure|h[1-3])\b[^>]*>/g)]
+    shape: [...html.replace(/<!-- blog:inicio[\s\S]*?<!-- blog:fin -->/, '').matchAll(/<(article|section|img|video|figure|h[1-3])\b[^>]*>/g)]
       .map(([tag, name]) => [name, name === 'section' ? '' : tag.match(/\bid="([^"]+)"/)?.[1] ?? '', (tag.match(/\bsrc="([^"]+)"/)?.[1] ?? '').replace(/-(?:es|en)\.mp4(?=$|\?)/, '.mp4')].join(' ').trim()).join('\n'),
   });
 }
@@ -74,7 +75,7 @@ for (const { name, shape } of structure.slice(1)) {
 }
 // Lo publicado tiene que salir de content/blog, y los borradores no pueden quedar en public/.
 const blog = await renderBlog();
-for (const [path, body] of blog) {
+for (const [path, body] of [...blog, ...await renderHomes()]) {
   const file = await readFile(resolve(root, '.' + path), 'utf8').catch(() => '');
   assert.equal(file.replaceAll('\r\n', '\n'), body, `${path}: ejecutar npm run blog`);
 }

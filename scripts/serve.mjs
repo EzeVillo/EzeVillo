@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { withRange } from '../cloudflare/range.mjs';
-import { renderBlog } from './blog.mjs';
+import { renderBlog, renderHomes } from './blog.mjs';
 
 const root = fileURLToPath(new URL('../public/', import.meta.url));
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.mp4': 'video/mp4', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8' };
@@ -24,9 +24,10 @@ createServer(async (request, response) => {
       response.writeHead(403).end('Forbidden');
       return;
     }
-    // El blog se arma en cada pedido, con borradores, para ver los cambios al recargar.
-    const blog = /^\/(?:en\/)?blog\//.test(url.pathname);
-    const body = blog ? (await renderBlog({ drafts: true })).get(url.pathname.endsWith('/') ? `${url.pathname}index.html` : url.pathname) : await readFile(path);
+    // El blog y su sección de la portada se arman en cada pedido, con borradores, para ver los cambios al recargar.
+    const file = url.pathname.endsWith('/') ? `${url.pathname}index.html` : url.pathname;
+    const render = /^\/(?:en\/)?blog\//.test(file) ? renderBlog : /^\/(?:en\/)?index\.html$/.test(file) ? renderHomes : undefined;
+    const body = render ? (await render({ drafts: true })).get(file) : await readFile(path);
     if (body === undefined) throw Object.assign(new Error('No existe'), { code: 'ENOENT' });
     const headers = { 'Content-Type': types[extname(path)] || 'application/octet-stream', 'Cache-Control': 'no-store' };
     if (extname(path) === '.mp4') {
